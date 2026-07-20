@@ -4,6 +4,7 @@ import {
   skills,
   career,
   projects,
+  education,
   validateProfile,
   validateProjects,
   ContentError,
@@ -17,6 +18,7 @@ describe('content 검증 seam', () => {
     expect(skills.length).toBeGreaterThan(0);
     expect(career.length).toBeGreaterThan(0);
     expect(projects.length).toBeGreaterThan(0);
+    expect(education.length).toBeGreaterThan(0);
   });
 
   it('필수 필드가 없거나 비면 명확한 경로로 throw 한다 (fail-fast)', () => {

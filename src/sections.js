@@ -2,6 +2,7 @@ import { About } from './components/About/About.jsx';
 import { Skills } from './components/Skills/Skills.jsx';
 import { Career } from './components/Career/Career.jsx';
 import { Projects } from './components/Projects/Projects.jsx';
+import { Education } from './components/Education/Education.jsx';
 import { Contact } from './components/Contact/Contact.jsx';
 
 // 페이지 앵커 섹션의 단일 출처(single source of truth).
@@ -14,5 +15,6 @@ export const sections = [
   { id: 'skills', label: 'Skills', alt: true, Body: Skills },
   { id: 'career', label: 'Career', alt: false, Body: Career },
   { id: 'projects', label: 'Projects', alt: true, Body: Projects },
-  { id: 'contact', label: 'Contact', alt: false, Body: Contact },
+  { id: 'education', label: 'Education', alt: false, Body: Education },
+  { id: 'contact', label: 'Contact', alt: true, Body: Contact },
 ];

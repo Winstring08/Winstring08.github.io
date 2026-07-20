@@ -1,0 +1,32 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(120px, 160px) 1fr;
+  gap: var(--space-md);
+}
+
+.period {
+  color: var(--color-text-muted);
+  padding-top: var(--space-xs);
+}
+
+.name {
+  color: var(--color-primary);
+}
+
+.desc {
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+}
+
+@media (width <= 640px) {
+  .item {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+  }
+}

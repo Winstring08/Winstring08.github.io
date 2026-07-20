@@ -21,7 +21,7 @@ Hero(`#top`)와 Footer는 앵커 섹션이 아니므로 레지스트리 밖, `Ap
 ## content seam (`src/content.js`)
 
 콘텐츠의 **단일 검증 interface**. `src/data/*.js`의 원본 리터럴을 import해 shape를
-검증·정규화한 뒤 `profile · skills · career · projects`를 re-export한다. 컴포넌트는
+검증·정규화한 뒤 `profile · skills · career · projects · education`을 re-export한다. 컴포넌트는
 raw data가 아니라 **이 검증된 모델만 소비**한다 → shape 지식이 이 한 곳으로 모인다(locality).
 
 - 손편집으로 필수 필드가 빠지거나 타입이 틀리면 이 파일을 import하는 순간(dev/build/test)

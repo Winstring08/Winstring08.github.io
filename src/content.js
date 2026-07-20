@@ -2,6 +2,7 @@ import { profile as rawProfile } from './data/profile.js';
 import { skills as rawSkills } from './data/skills.js';
 import { career as rawCareer } from './data/career.js';
 import { projects as rawProjects } from './data/projects.js';
+import { education as rawEducation } from './data/education.js';
 
 // 콘텐츠 seam(single interface): src/data/*.js 원본을 검증·정규화한 뒤 re-export한다.
 // 손편집으로 shape가 깨지면 이 파일을 import하는 순간(dev/build/test) 명확한 메시지로 즉시 실패한다(fail-fast).
@@ -91,7 +92,19 @@ export function validateProjects(raw) {
   }));
 }
 
+export function validateEducation(raw) {
+  if (!Array.isArray(raw) || raw.length === 0) {
+    throw new ContentError('content: education 는 비어있지 않은 배열이어야 합니다');
+  }
+  return raw.map((e, i) => ({
+    period: str(e?.period, `education[${i}].period`),
+    name: str(e?.name, `education[${i}].name`),
+    desc: str(e?.desc, `education[${i}].desc`),
+  }));
+}
+
 export const profile = validateProfile(rawProfile);
 export const skills = validateSkills(rawSkills);
 export const career = validateCareer(rawCareer);
 export const projects = validateProjects(rawProjects);
+export const education = validateEducation(rawEducation);
