@@ -1,0 +1,98 @@
+/* AUTO-GENERATED from DESIGN.md — do not edit directly. */
+/* Run: npm run build:tokens */
+:root {
+  --color-primary: #111827;
+  --color-secondary: #6B7280;
+  --color-tertiary: #2563EB;
+  --color-tertiary-hover: #1D4ED8;
+  --color-tertiary-soft: #EFF4FE;
+  --color-neutral: #F7F8FA;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #111827;
+  --color-on-primary: #FFFFFF;
+  --color-border: #E5E7EB;
+  --color-text-muted: #6B7280;
+  --color-text-subtle: #9CA3AF;
+  --color-error: #DC2626;
+  --space-base: 16px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 32px;
+  --space-xl: 64px;
+  --space-gutter: 24px;
+  --space-margin: 32px;
+  --space-section: 96px;
+  --space-container: 1080px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-full: 9999px;
+  --font-sans: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.type-display {
+  font-family: Pretendard;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.type-headline-lg {
+  font-family: Pretendard;
+  font-size: 39px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.type-headline-md {
+  font-family: Pretendard;
+  font-size: 31px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.type-headline-sm {
+  font-family: Pretendard;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.type-body-lg {
+  font-family: Pretendard;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.type-body-md {
+  font-family: Pretendard;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.type-body-sm {
+  font-family: Pretendard;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.type-label-md {
+  font-family: Pretendard;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.type-label-mono {
+  font-family: JetBrains Mono;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
