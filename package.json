@@ -3,6 +3,9 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build:tokens": "node scripts/build-tokens.mjs",
     "predev": "npm run build:tokens",

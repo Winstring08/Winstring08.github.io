@@ -1,4 +1,3 @@
-import React from 'react';
 import { skills } from '../../data/skills.js';
 import { Section } from '../ui/Section.jsx';
 import { Chip } from '../ui/Chip.jsx';

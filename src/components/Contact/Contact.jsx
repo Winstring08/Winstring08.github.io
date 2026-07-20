@@ -1,4 +1,3 @@
-import React from 'react';
 import { profile } from '../../data/profile.js';
 import { Section } from '../ui/Section.jsx';
 import { Button } from '../ui/Button.jsx';

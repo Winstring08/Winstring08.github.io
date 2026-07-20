@@ -1,4 +1,3 @@
-import React from 'react';
 import { career } from '../../data/career.js';
 import { Section } from '../ui/Section.jsx';
 import styles from './Career.module.css';

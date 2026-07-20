@@ -1,4 +1,3 @@
-import React from 'react';
 import { profile } from '../../data/profile.js';
 import { Button } from '../ui/Button.jsx';
 import styles from './Hero.module.css';
