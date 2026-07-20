@@ -17,7 +17,7 @@
 }
 
 .meta {
-  color: var(--color-text-subtle);
+  color: var(--color-text-muted);
   margin-top: var(--space-xs);
 }
 
@@ -59,7 +59,7 @@
 }
 
 .stackGroup {
-  color: var(--color-text-subtle);
+  color: var(--color-text-muted);
   padding-top: var(--space-xs);
 }
 
@@ -109,7 +109,7 @@
 }
 
 .tagProblem {
-  color: var(--color-text-subtle);
+  color: var(--color-text-muted);
   flex-shrink: 0;
 }
 
