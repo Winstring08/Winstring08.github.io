@@ -5,7 +5,7 @@ export const projects = [
     team: '2인',
     role: '서버 · 웹 · 인프라',
     summary: '비밀번호 공유 기능을 핵심으로 하는 패스워드 매니저 서비스',
-    links: { demo: 'https://compasslock.com/v1', github: null },
+    links: [{ label: '서비스', url: 'https://compasslock.com/v1' }],
     stack: [
       {
         group: 'Backend',
@@ -63,7 +63,7 @@ export const projects = [
     team: '6인',
     role: '백엔드 · 웹',
     summary: '농산물 직거래 쇼핑몰 웹 서비스',
-    links: { demo: null, github: null },
+    links: [],
     stack: [
       { group: 'Backend', items: ['Java 17', 'Spring Boot 3.2', 'MyBatis 3'] },
       { group: 'Frontend', items: ['JavaScript', 'JSP', 'Thymeleaf'] },

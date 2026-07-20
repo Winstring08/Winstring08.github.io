@@ -4,12 +4,13 @@ import { Projects } from './Projects.jsx';
 import { projects } from '../../content.js';
 
 describe('Projects', () => {
-  it('모든 프로젝트 제목과 첫 프로젝트의 데모 링크를 렌더한다', () => {
+  it('모든 프로젝트 제목과 라벨이 붙은 외부 링크를 렌더한다', () => {
     render(<Projects />);
     for (const p of projects) {
       expect(screen.getByText(p.title)).toBeInTheDocument();
     }
-    expect(screen.getByRole('link', { name: /Demo/ })).toHaveAttribute('href', projects[0].links.demo);
+    const firstLink = projects[0].links[0];
+    expect(screen.getByRole('link', { name: new RegExp(firstLink.label) })).toHaveAttribute('href', firstLink.url);
   });
 
   it('버전이 명시된 기술 스택과 이슈·해결을 상세히 렌더한다', () => {

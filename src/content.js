@@ -97,6 +97,16 @@ function validateProblems(raw, path) {
   }));
 }
 
+function validateLinks(raw, path) {
+  if (!Array.isArray(raw)) {
+    throw new ContentError(`content: ${path} 는 배열이어야 합니다`);
+  }
+  return raw.map((l, i) => ({
+    label: str(l?.label, `${path}[${i}].label`),
+    url: str(l?.url, `${path}[${i}].url`),
+  }));
+}
+
 export function validateProjects(raw) {
   if (!Array.isArray(raw) || raw.length === 0) {
     throw new ContentError('content: projects 는 비어있지 않은 배열이어야 합니다');
@@ -107,10 +117,7 @@ export function validateProjects(raw) {
     team: optStr(p?.team),
     role: optStr(p?.role),
     summary: str(p?.summary, `projects[${i}].summary`),
-    links: {
-      demo: optStr(p?.links?.demo),
-      github: optStr(p?.links?.github),
-    },
+    links: validateLinks(p?.links ?? [], `projects[${i}].links`),
     stack: validateStack(p?.stack, `projects[${i}].stack`),
     highlights: strArray(p?.highlights ?? [], `projects[${i}].highlights`),
     problems: validateProblems(p?.problems ?? [], `projects[${i}].problems`),

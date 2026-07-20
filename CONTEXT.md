@@ -26,8 +26,9 @@ raw data가 아니라 **이 검증된 모델만 소비**한다 → shape 지식�
 
 - 손편집으로 필수 필드가 빠지거나 타입이 틀리면 이 파일을 import하는 순간(dev/build/test)
   `ContentError`로 **즉시 실패**하고 어느 필드가 문제인지 경로를 알려준다(fail-fast).
-- 선택 필드(`phone` · `location` · `resumeUrl` · 프로젝트의 `github` · `demo` · `thumbnail`)는
-  비어 있으면 `null`로 정규화되어, 컴포넌트가 shape 전체를 신뢰할 수 있다.
+- 선택 필드(`phone` · `location` · `resumeUrl` · 프로젝트 `thumbnail`)는 비어 있으면 `null`로
+  정규화되어, 컴포넌트가 shape 전체를 신뢰할 수 있다. 프로젝트 링크는 `{ label, url }` 배열이라
+  프로젝트마다 라벨(예: '서비스' · 'GitHub')을 직접 지정한다.
 - 검증 로직의 test surface는 `src/content.test.js` 하나다.
 
 원본 콘텐츠는 여전히 `src/data/*.js`에서 손으로 편집한다. `src/content.js`는 그 위의 검증 계층.

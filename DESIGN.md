@@ -180,7 +180,7 @@ components:
 - **Button (Primary):** `tertiary` 배경 + `on-primary` 텍스트, `rounded.md`, 패딩 12/24px. 호버 시 `tertiary-hover` + `translateY(-1px)`. 화면당 가장 중요한 액션 하나에만 쓴다.
 - **Button (Secondary / ghost):** 투명 배경 + `1px solid border`, `primary` 텍스트. 호버 시 `neutral` 배경.
 - **Chip (기술 뱃지):** `neutral` 배경 + `text-muted` 텍스트 + 얇은 `border`, `label-mono` 타이포, `rounded.full` pill. border는 `neutral` 섹션 배경 위에서도 칩 형태가 드러나도록 한다.
-- **Project detail (프로젝트 상세):** 프로젝트는 이 사이트의 핵심이라 카드가 아닌 **전체 폭 상세 블록**으로 렌더한다. `surface` 배경 + `1px solid border`, `rounded.md`, 넉넉한 패딩. 구성: 헤더(`headline-sm` 제목 · `label-mono` 메타[기간·인원·역할] · Demo/GitHub 링크) → 한 줄 요약(`body-lg`) → **기술 스택**(그룹 라벨 + 버전 포함 칩) → **구현**(불릿 목록) → **이슈 & 해결**(문제/해결 쌍, 좌측 `border`, '해결' 라벨에 `tertiary` 강조). 정적 블록이므로 호버 상승·그림자는 쓰지 않는다.
+- **Project detail (프로젝트 상세):** 프로젝트는 이 사이트의 핵심이라 카드가 아닌 **전체 폭 상세 블록**으로 렌더한다. `surface` 배경 + `1px solid border`, `rounded.md`, 넉넉한 패딩. 구성: 헤더(`headline-sm` 제목 · `label-mono` 메타[기간·인원·역할] · 라벨 링크[예: 서비스·GitHub]) → 한 줄 요약(`body-lg`) → **기술 스택**(그룹 라벨 + 버전 포함 칩) → **구현**(불릿 목록) → **이슈 & 해결**(문제/해결 쌍, 좌측 `border`, '해결' 라벨에 `tertiary` 강조). 정적 블록이므로 호버 상승·그림자는 쓰지 않는다.
 - **Career 타임라인:** 좌측 세로선(`border`) + 노드. 각 항목은 기간(`label-mono`, `text-muted`) · 역할/회사 · 설명. (`text-subtle`은 12px 소형 텍스트에서 4.5:1 대비를 못 맞춰 `text-muted`를 쓴다.)
 - **Input (Contact):** `surface` 배경 + `border`, `rounded.md`, 패딩 12/16px. 포커스 시 `tertiary` 아웃라인.
 

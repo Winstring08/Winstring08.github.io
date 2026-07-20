@@ -11,14 +11,11 @@ export function ProjectDetail({ project }) {
           <h3 className={`${styles.title} type-headline-sm`}>{project.title}</h3>
           {meta && <p className={`${styles.meta} type-label-mono`}>{meta}</p>}
         </div>
-        {(project.links.demo || project.links.github) && (
+        {project.links.length > 0 && (
           <div className={styles.links}>
-            {project.links.demo && (
-              <a className="type-label-md" href={project.links.demo} target="_blank" rel="noreferrer">Demo ↗</a>
-            )}
-            {project.links.github && (
-              <a className="type-label-md" href={project.links.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-            )}
+            {project.links.map((l) => (
+              <a key={l.url} className="type-label-md" href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>
+            ))}
           </div>
         )}
       </header>
