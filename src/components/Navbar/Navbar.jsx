@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { sections } from '../../sections.js';
+import { useActiveSection } from '../../hooks/useActiveSection.js';
 import styles from './Navbar.module.css';
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const active = useActiveSection(sections.map((s) => s.id));
   return (
     <header className={styles.navbar}>
       <nav className={styles.inner} aria-label="주요 메뉴">
@@ -19,7 +21,14 @@ export function Navbar() {
         <ul className={`${styles.links} ${open ? styles.linksOpen : ''}`}>
           {sections.map(({ id, label }) => (
             <li key={id}>
-              <a href={`#${id}`} className="type-label-md" onClick={() => setOpen(false)}>{label}</a>
+              <a
+                href={`#${id}`}
+                className={`type-label-md ${active === id ? styles.active : ''}`}
+                aria-current={active === id ? 'true' : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {label}
+              </a>
             </li>
           ))}
         </ul>

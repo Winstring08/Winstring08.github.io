@@ -37,6 +37,10 @@
   color: var(--color-tertiary);
 }
 
+.links a.active {
+  color: var(--color-tertiary);
+}
+
 .toggle {
   display: none;
   background: none;

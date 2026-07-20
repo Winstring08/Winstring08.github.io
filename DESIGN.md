@@ -25,7 +25,7 @@ typography:
     letterSpacing: -0.02em
   headline-lg:
     fontFamily: Pretendard
-    fontSize: 39px
+    fontSize: "clamp(1.75rem, 5vw, 2.4375rem)"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: -0.02em
@@ -69,6 +69,7 @@ spacing:
   base: 16px
   xs: 4px
   sm: 8px
+  control: 12px
   md: 16px
   lg: 32px
   xl: 64px

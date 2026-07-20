@@ -17,6 +17,7 @@
   --space-base: 16px;
   --space-xs: 4px;
   --space-sm: 8px;
+  --space-control: 12px;
   --space-md: 16px;
   --space-lg: 32px;
   --space-xl: 64px;
@@ -41,7 +42,7 @@
 
 .type-headline-lg {
   font-family: Pretendard;
-  font-size: 39px;
+  font-size: clamp(1.75rem, 5vw, 2.4375rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
