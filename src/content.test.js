@@ -24,8 +24,8 @@ describe('content 검증 seam', () => {
   it('필수 필드가 없거나 비면 명확한 경로로 throw 한다 (fail-fast)', () => {
     expect(() => validateProfile({ ...profile, name: '' })).toThrow(/profile\.name/);
     expect(() =>
-      validateProjects([{ title: 'x', summary: 'y', description: 'z', tech: [] }]),
-    ).toThrow(/tech/);
+      validateProjects([{ title: 'x', summary: 'y', stack: [] }]),
+    ).toThrow(/stack/);
   });
 
   it('선택 필드가 없으면 null 로 정규화한다', () => {

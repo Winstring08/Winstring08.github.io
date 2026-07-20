@@ -1,11 +1,11 @@
 import { projects } from '../../content.js';
-import { ProjectCard } from './ProjectCard.jsx';
+import { ProjectDetail } from './ProjectDetail.jsx';
 import styles from './Projects.module.css';
 
 export function Projects() {
   return (
-    <div className={styles.grid}>
-      {projects.map((p) => <ProjectCard key={p.title} project={p} />)}
+    <div className={styles.list}>
+      {projects.map((p) => <ProjectDetail key={p.title} project={p} />)}
     </div>
   );
 }
