@@ -7,7 +7,7 @@ export function Navbar() {
   return (
     <header className={styles.navbar}>
       <nav className={styles.inner} aria-label="주요 메뉴">
-        <a href="#top" className={`${styles.brand} type-label-md`}>Winstring</a>
+        <a href="#top" className={`${styles.brand} type-label-md`}>권승현</a>
         <button
           className={`${styles.toggle} type-body-lg`}
           aria-expanded={open}
