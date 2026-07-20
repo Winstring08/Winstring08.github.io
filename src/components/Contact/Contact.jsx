@@ -1,11 +1,10 @@
 import { profile } from '../../data/profile.js';
-import { Section } from '../ui/Section.jsx';
 import { Button } from '../ui/Button.jsx';
 import styles from './Contact.module.css';
 
 export function Contact() {
   return (
-    <Section id="contact" title="Contact">
+    <>
       <p className={`${styles.lead} type-body-lg`}>제안이나 협업 문의는 언제든 환영합니다.</p>
       <div className={styles.links}>
         <a className={`${styles.mail} type-headline-sm`} href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -18,6 +17,6 @@ export function Contact() {
           )}
         </div>
       </div>
-    </Section>
+    </>
   );
 }

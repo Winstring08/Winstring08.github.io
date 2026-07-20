@@ -1,0 +1,18 @@
+import { About } from './components/About/About.jsx';
+import { Skills } from './components/Skills/Skills.jsx';
+import { Career } from './components/Career/Career.jsx';
+import { Projects } from './components/Projects/Projects.jsx';
+import { Contact } from './components/Contact/Contact.jsx';
+
+// 페이지 앵커 섹션의 단일 출처(single source of truth).
+// 각 항목: id(앵커 겸 DOM id) · label(Navbar 링크 텍스트 겸 <Section> h2 제목)
+//         · alt(neutral 교차 배경) · Body(<Section> 래퍼 없이 본문만 렌더하는 컴포넌트).
+// Navbar 링크와 App의 렌더 목록은 모두 이 배열에서 파생된다.
+// 섹션 추가·재정렬은 여기 한 곳만 고친다. Hero(#top)와 Footer는 앵커 섹션이 아니므로 App에서 직접 렌더.
+export const sections = [
+  { id: 'about', label: 'About', alt: false, Body: About },
+  { id: 'skills', label: 'Skills', alt: true, Body: Skills },
+  { id: 'career', label: 'Career', alt: false, Body: Career },
+  { id: 'projects', label: 'Projects', alt: true, Body: Projects },
+  { id: 'contact', label: 'Contact', alt: false, Body: Contact },
+];

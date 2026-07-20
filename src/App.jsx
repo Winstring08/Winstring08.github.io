@@ -1,11 +1,8 @@
 import { Navbar } from './components/Navbar/Navbar.jsx';
 import { Hero } from './components/Hero/Hero.jsx';
-import { About } from './components/About/About.jsx';
-import { Skills } from './components/Skills/Skills.jsx';
-import { Career } from './components/Career/Career.jsx';
-import { Projects } from './components/Projects/Projects.jsx';
-import { Contact } from './components/Contact/Contact.jsx';
 import { Footer } from './components/Footer/Footer.jsx';
+import { Section } from './components/ui/Section.jsx';
+import { sections } from './sections.js';
 
 export default function App() {
   return (
@@ -13,11 +10,11 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Skills />
-        <Career />
-        <Projects />
-        <Contact />
+        {sections.map(({ id, label, alt, Body }) => (
+          <Section key={id} id={id} title={label} alt={alt}>
+            <Body />
+          </Section>
+        ))}
       </main>
       <Footer />
     </>

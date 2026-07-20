@@ -1,13 +1,6 @@
 import { useState } from 'react';
+import { sections } from '../../sections.js';
 import styles from './Navbar.module.css';
-
-const LINKS = [
-  ['About', '#about'],
-  ['Skills', '#skills'],
-  ['Career', '#career'],
-  ['Projects', '#projects'],
-  ['Contact', '#contact'],
-];
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -24,9 +17,9 @@ export function Navbar() {
           ☰
         </button>
         <ul className={`${styles.links} ${open ? styles.linksOpen : ''}`}>
-          {LINKS.map(([label, href]) => (
-            <li key={href}>
-              <a href={href} className="type-label-md" onClick={() => setOpen(false)}>{label}</a>
+          {sections.map(({ id, label }) => (
+            <li key={id}>
+              <a href={`#${id}`} className="type-label-md" onClick={() => setOpen(false)}>{label}</a>
             </li>
           ))}
         </ul>
