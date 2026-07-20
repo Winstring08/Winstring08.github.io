@@ -1,4 +1,4 @@
-import { skills } from '../../data/skills.js';
+import { skills } from '../../content.js';
 import { Chip } from '../ui/Chip.jsx';
 import styles from './Skills.module.css';
 

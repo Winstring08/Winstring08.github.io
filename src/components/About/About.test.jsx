@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { About } from './About.jsx';
-import { profile } from '../../data/profile.js';
+import { profile } from '../../content.js';
 
 describe('About', () => {
   it('소개 문구와 관심 분야를 렌더한다', () => {

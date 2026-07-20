@@ -1,4 +1,4 @@
-import { profile } from '../../data/profile.js';
+import { profile } from '../../content.js';
 import styles from './Footer.module.css';
 
 export function Footer() {

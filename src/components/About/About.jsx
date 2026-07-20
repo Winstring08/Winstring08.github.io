@@ -1,4 +1,4 @@
-import { profile } from '../../data/profile.js';
+import { profile } from '../../content.js';
 import { Chip } from '../ui/Chip.jsx';
 import styles from './About.module.css';
 

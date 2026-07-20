@@ -18,6 +18,20 @@
 
 Hero(`#top`)와 Footer는 앵커 섹션이 아니므로 레지스트리 밖, `App`에서 직접 렌더한다.
 
+## content seam (`src/content.js`)
+
+콘텐츠의 **단일 검증 interface**. `src/data/*.js`의 원본 리터럴을 import해 shape를
+검증·정규화한 뒤 `profile · skills · career · projects`를 re-export한다. 컴포넌트는
+raw data가 아니라 **이 검증된 모델만 소비**한다 → shape 지식이 이 한 곳으로 모인다(locality).
+
+- 손편집으로 필수 필드가 빠지거나 타입이 틀리면 이 파일을 import하는 순간(dev/build/test)
+  `ContentError`로 **즉시 실패**하고 어느 필드가 문제인지 경로를 알려준다(fail-fast).
+- 선택 필드(`phone` · `location` · `resumeUrl` · 프로젝트의 `github` · `demo` · `thumbnail`)는
+  비어 있으면 `null`로 정규화되어, 컴포넌트가 shape 전체를 신뢰할 수 있다.
+- 검증 로직의 test surface는 `src/content.test.js` 하나다.
+
+원본 콘텐츠는 여전히 `src/data/*.js`에서 손으로 편집한다. `src/content.js`는 그 위의 검증 계층.
+
 ## Section (`src/components/ui/Section.jsx`)
 
 제네릭 섹션 래퍼(deep module): `id` · `title`(h2) · `alt` 배경 · 스크롤 등장(`useReveal`)을

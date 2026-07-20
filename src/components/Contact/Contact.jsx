@@ -1,4 +1,4 @@
-import { profile } from '../../data/profile.js';
+import { profile } from '../../content.js';
 import { Button } from '../ui/Button.jsx';
 import styles from './Contact.module.css';
 

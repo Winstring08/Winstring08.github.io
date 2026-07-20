@@ -1,4 +1,4 @@
-import { projects } from '../../data/projects.js';
+import { projects } from '../../content.js';
 import { ProjectCard } from './ProjectCard.jsx';
 import styles from './Projects.module.css';
 

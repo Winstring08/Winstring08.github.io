@@ -1,4 +1,4 @@
-import { career } from '../../data/career.js';
+import { career } from '../../content.js';
 import styles from './Career.module.css';
 
 export function Career() {
