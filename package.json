@@ -11,7 +11,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "lint:css": "stylelint \"src/**/*.module.css\""
+    "lint:css": "stylelint \"src/**/*.module.css\" --allow-empty-input"
   },
   "dependencies": {
     "react": "^18.3.1",
