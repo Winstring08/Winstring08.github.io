@@ -29,6 +29,10 @@
   padding-top: var(--space-xs);
 }
 
+.role {
+  color: var(--color-primary);
+}
+
 .org {
   color: var(--color-text-muted);
   margin: var(--space-xs) 0 var(--space-sm);
