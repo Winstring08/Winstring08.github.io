@@ -1,0 +1,25 @@
+.section {
+  padding-block: var(--space-section);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.alt {
+  background: var(--color-neutral);
+}
+
+.inner {
+  max-width: var(--space-container);
+  margin-inline: auto;
+  padding-inline: clamp(var(--space-md), 5vw, var(--space-lg));
+}
+
+.title {
+  margin-bottom: var(--space-lg);
+}
