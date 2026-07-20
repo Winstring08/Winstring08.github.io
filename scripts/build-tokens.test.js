@@ -22,6 +22,11 @@ describe('tokensToCss', () => {
     expect(css).not.toContain('{colors.tertiary}');
   });
 
+  it('{colors.x} 색상 참조를 실제 원시값으로 치환한다', () => {
+    const css = tokensToCss({ colors: { primary: '#111827', accent: '{colors.primary}' } });
+    expect(css).toContain('--color-accent: #111827;');
+  });
+
   it('typography level을 .type-* 유틸 클래스로 변환한다', () => {
     const css = tokensToCss({
       typography: { 'body-md': { fontFamily: 'Pretendard', fontSize: '16px', fontWeight: 400, lineHeight: 1.6 } },
