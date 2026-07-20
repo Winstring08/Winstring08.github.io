@@ -103,6 +103,7 @@ components:
   chip:
     backgroundColor: "{colors.neutral}"
     textColor: "{colors.text-muted}"
+    border: "1px solid {colors.border}"
     typography: "{typography.label-mono}"
     rounded: "{rounded.full}"
     padding: 4px 12px
@@ -148,19 +149,19 @@ components:
 
 - **Display / Headline:** Pretendard Bold~Semi-Bold. Hero 이름은 `display`(48px), 섹션 대제목은 `headline-lg`(39px). 제목은 `line-height 1.2`, 음수 자간으로 밀도를 준다.
 - **Body:** Pretendard Regular 16px(`body-md`)를 기준으로 `line-height 1.6`을 유지해 장문 가독성을 확보한다. 리드 문장은 `body-lg`(20px).
-- **Label(mono):** JetBrains Mono 12px(`label-mono`). 기술 스택 칩과 Career 기간 표기 전용. 기하학적 형태가 "정밀함"의 시각적 은유가 된다.
+- **Label(mono):** JetBrains Mono 12px(`label-mono`). 기술 스택 칩과 프로젝트/Career 메타(기간·인원·역할 등) 표기에 쓴다. 기하학적 형태가 "정밀함"의 시각적 은유가 된다.
 
-한 화면에 폰트 웨이트는 최대 3종(400/600/700)까지만 쓴다. 모바일에서 `display`·`headline-lg`는 `clamp()`로 축소한다 (예: `clamp(2.25rem, 6vw, 3rem)`).
+한 화면에 폰트 웨이트는 최대 4종(400/500/600/700)까지만 쓴다. 라벨(`label-md`)과 모노 라벨(`label-mono`)이 500을 쓴다. 모바일에서 `display`·`headline-lg`는 `clamp()`로 축소한다 (예: `clamp(2.25rem, 6vw, 3rem)`).
 
 ## Layout
 
 데스크톱은 **최대폭 고정 그리드**(max 1080px), 모바일은 **플루이드**로 흐른다. 좌우 안전 여백은 `clamp(16px, 5vw, 32px)`.
 
-간격은 **8px 스케일**(4px 반 단계 허용)을 엄격히 지켜 리듬을 유지한다. 세로 섹션 여백은 `section`(96px, 모바일에선 축소)을 기준으로 하고, 카드 내부 패딩은 `gutter`(24px)로 여유를 준다. Projects·Skills 그리드는 `repeat(auto-fit, minmax(280px, 1fr))`로 데스크톱 2~3열, 태블릿 2열, 모바일 1열로 자연 붕괴한다.
+간격은 **8px 스케일**(4px 반 단계 허용)을 엄격히 지켜 리듬을 유지한다. 세로 섹션 여백은 `section`(96px, 모바일에선 축소)을 기준으로 한다. Skills 그리드는 `repeat(auto-fit, minmax(220px, 1fr))`로 데스크톱 2~3열, 태블릿 2열, 모바일 1열로 자연 붕괴한다. **Projects는 상세 정보를 담기 위해 카드 그리드 대신 전체 폭 상세 블록을 세로로 쌓는다.**
 
 브레이크포인트: 모바일 `~640px`, 태블릿 `641~1024px`, 데스크톱 `1025px~`.
 
-섹션 순서: Navbar(고정) → Hero → About → Skills → Career → Projects → Contact → Footer.
+섹션 순서: Navbar(고정) → Hero → About → Skills → Career → Projects → Education → Contact → Footer.
 
 ## Elevation & Depth
 
@@ -177,9 +178,9 @@ components:
 - **Navbar:** 상단 고정, 높이 64px, 반투명 `surface` 배경 + 하단 `border`. 섹션 앵커 스크롤, 현재 섹션 링크는 `tertiary`로 강조. 모바일은 햄버거 → 드롭다운.
 - **Button (Primary):** `tertiary` 배경 + `on-primary` 텍스트, `rounded.md`, 패딩 12/24px. 호버 시 `tertiary-hover` + `translateY(-1px)`. 화면당 가장 중요한 액션 하나에만 쓴다.
 - **Button (Secondary / ghost):** 투명 배경 + `1px solid border`, `primary` 텍스트. 호버 시 `neutral` 배경.
-- **Chip (기술 뱃지):** `neutral` 배경 + `text-muted` 텍스트, `label-mono` 타이포, `rounded.full` pill.
-- **Card (프로젝트):** `surface` 배경 + `1px solid border`, `rounded.md`, 패딩 24px. 구성: 썸네일(선택) → `headline-sm` 제목 → 한 줄 요약 → 기술 칩 → GitHub/Demo 링크. 호버 시 border가 액센트 톤으로, 그림자 등장, 살짝 상승.
-- **Career 타임라인:** 좌측 세로선(`border`) + 노드. 각 항목은 기간(`label-mono`, `text-subtle`) · 역할/회사 · 설명.
+- **Chip (기술 뱃지):** `neutral` 배경 + `text-muted` 텍스트 + 얇은 `border`, `label-mono` 타이포, `rounded.full` pill. border는 `neutral` 섹션 배경 위에서도 칩 형태가 드러나도록 한다.
+- **Project detail (프로젝트 상세):** 프로젝트는 이 사이트의 핵심이라 카드가 아닌 **전체 폭 상세 블록**으로 렌더한다. `surface` 배경 + `1px solid border`, `rounded.md`, 넉넉한 패딩. 구성: 헤더(`headline-sm` 제목 · `label-mono` 메타[기간·인원·역할] · Demo/GitHub 링크) → 한 줄 요약(`body-lg`) → **기술 스택**(그룹 라벨 + 버전 포함 칩) → **구현**(불릿 목록) → **이슈 & 해결**(문제/해결 쌍, 좌측 `border`, '해결' 라벨에 `tertiary` 강조). 정적 블록이므로 호버 상승·그림자는 쓰지 않는다.
+- **Career 타임라인:** 좌측 세로선(`border`) + 노드. 각 항목은 기간(`label-mono`, `text-muted`) · 역할/회사 · 설명. (`text-subtle`은 12px 소형 텍스트에서 4.5:1 대비를 못 맞춰 `text-muted`를 쓴다.)
 - **Input (Contact):** `surface` 배경 + `border`, `rounded.md`, 패딩 12/16px. 포커스 시 `tertiary` 아웃라인.
 
 모션: 섹션은 뷰포트 진입 시 `opacity 0→1` + `translateY(16px→0)`을 IntersectionObserver로 1회만 재생. 호버 트랜지션은 0.18s. `prefers-reduced-motion: reduce`에서는 모든 모션을 제거한다.
@@ -190,6 +191,6 @@ components:
 - **Don't** 넓은 면적을 액센트로 채우지 않는다 (Hero 배경 등은 무채색 유지).
 - **Do** 본문 대비 4.5:1, 큰 텍스트 3:1(WCAG AA) 이상을 유지한다.
 - **Don't** 한 화면에서 각진 모서리와 둥근 모서리를 섞지 않는다.
-- **Don't** 한 화면에 폰트 웨이트를 3종 넘게 쓰지 않는다.
+- **Don't** 한 화면에 폰트 웨이트를 4종(400/500/600/700) 넘게 쓰지 않는다.
 - **Do** 간격·색·폰트 크기는 위 토큰만 사용한다. 새 값이 필요하면 임의 값 대신 토큰을 먼저 추가한다.
 - **Do** 모든 인터랙션 요소에 `:focus-visible` 아웃라인(액센트 계열)을 제공하고 키보드 내비게이션을 보장한다.
