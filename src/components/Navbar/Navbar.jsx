@@ -16,9 +16,9 @@ export function Navbar() {
       <nav className={styles.inner} aria-label="주요 메뉴">
         <a href="#top" className={`${styles.brand} type-label-md`}>Winstring</a>
         <button
-          className={styles.toggle}
+          className={`${styles.toggle} type-body-lg`}
           aria-expanded={open}
-          aria-label="메뉴 열기"
+          aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
           onClick={() => setOpen((v) => !v)}
         >
           ☰
