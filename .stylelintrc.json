@@ -1,0 +1,11 @@
+{
+  "extends": "stylelint-config-standard",
+  "rules": {
+    "color-no-hex": true,
+    "declaration-property-value-disallowed-list": {
+      "/^(margin|padding|gap|width|height|top|right|bottom|left|font-size|border-radius)/": ["/\\d+px/"]
+    },
+    "custom-property-pattern": null,
+    "selector-class-pattern": null
+  }
+}
