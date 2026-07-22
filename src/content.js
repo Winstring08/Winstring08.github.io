@@ -59,8 +59,7 @@ export function validateProfile(raw) {
     github: str(raw.github, 'profile.github'),
     phone: optStr(raw.phone),
     location: optStr(raw.location),
-    // 레거시: Task 6·7에서 제거된다.
-    tagline: str(raw.tagline, 'profile.tagline'),
+    // 레거시: Task 7에서 제거된다.
     about: str(raw.about, 'profile.about'),
   };
 }

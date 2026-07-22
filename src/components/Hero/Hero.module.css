@@ -10,13 +10,6 @@
   gap: var(--space-md);
 }
 
-@media (height < 700px) {
-  .hero {
-    min-height: auto;
-    padding-block: var(--space-xl);
-  }
-}
-
 .eyebrow {
   color: var(--color-tertiary);
 }
@@ -25,14 +18,54 @@
   font-size: clamp(2.25rem, 6vw, 3rem);
 }
 
-.tagline {
+.summary {
   color: var(--color-text-muted);
-  max-width: 40ch;
+  max-width: 44ch;
+}
+
+/* 세 문장을 세로로 쌓으면 화면 중앙에 좁은 기둥만 남아 오히려 비어 보인다.
+   3열로 펼쳐 늘어난 세로 여백을 소비한다. */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+/* 위아래 선만 남긴다. '경력·프로젝트·성과' 같은 이름표는 붙이지 않는다 —
+   세 문장은 분류 체계를 읽히지 않고 그냥 읽히면 된다. */
+.highlight {
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-primary);
 }
 
 .actions {
   display: flex;
   gap: var(--space-md);
-  margin-top: var(--space-md);
+  margin-top: var(--space-lg);
   flex-wrap: wrap;
+}
+
+@media (width <= 640px) {
+  .highlights {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .highlight {
+    border-top: none;
+  }
+
+  .highlight:first-child {
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+@media (height < 700px) {
+  .hero {
+    min-height: auto;
+    padding-block: var(--space-xl);
+  }
 }

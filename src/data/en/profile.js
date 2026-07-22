@@ -22,8 +22,7 @@ export const profile = {
   location: 'Bupyeong-gu, Incheon, South Korea',
   github: 'https://github.com/Winstring08',
 
-  // 레거시: Task 6(Hero)·Task 7(About)에서 제거된다.
-  tagline: 'Server, web, and infrastructure — analyzing problems structurally and improving them.',
+  // 레거시: Task 7(About)에서 제거된다.
   about:
     'At a security platform company I built Spring Boot server APIs and admin web systems, resolving problems that surfaced in live production environments. I care about tracing problems to their root cause rather than stopping at a working implementation, and I now design and operate an authentication-focused SaaS on Docker and CI/CD.',
 };

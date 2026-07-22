@@ -1,14 +1,37 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { Hero } from './Hero.jsx';
 import { getContent } from '../../content.js';
+import i18n from '../../i18n.js';
 
 const profile = getContent('ko').profile;
 
 describe('Hero', () => {
+  beforeEach(async () => {
+    await i18n.changeLanguage('ko');
+  });
+
   it('이름과 타이틀을 렌더한다', () => {
     render(<Hero />);
-    expect(screen.getByRole('heading', { name: new RegExp(profile.name) })).toBeInTheDocument();
-    expect(screen.getByText(profile.tagline)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: profile.name })).toBeInTheDocument();
+    expect(screen.getByText(profile.title)).toBeInTheDocument();
+  });
+
+  it('요약 한 문장을 렌더한다', () => {
+    render(<Hero />);
+    expect(screen.getByText(profile.heroSummary)).toBeInTheDocument();
+  });
+
+  it('핵심 이력 세 문장을 모두 렌더한다', () => {
+    render(<Hero />);
+    profile.heroHighlights.forEach((line) => {
+      expect(screen.getByText(line)).toBeInTheDocument();
+    });
+    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+  });
+
+  it('연락하기 CTA가 About 섹션을 가리킨다', () => {
+    render(<Hero />);
+    expect(screen.getByRole('link', { name: '연락하기' })).toHaveAttribute('href', '#about');
   });
 });
