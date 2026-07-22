@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "title": "권승현 · 풀스택 개발자 포트폴리오",
+    "description": "서버 API부터 웹 화면, 인프라 운영까지 직접 다루는 풀스택 개발자 권승현의 포트폴리오입니다."
+  },
+  "section": {
+    "about": "About",
+    "skills": "Skills",
+    "career": "Career",
+    "projects": "Projects",
+    "education": "Education",
+    "contact": "Contact"
+  },
+  "nav": {
+    "label": "주요 메뉴",
+    "menuOpen": "메뉴 열기",
+    "menuClose": "메뉴 닫기",
+    "language": "언어 선택",
+    "themeToDark": "다크 모드로 전환",
+    "themeToLight": "라이트 모드로 전환"
+  },
+  "hero": {
+    "contact": "연락하기",
+    "github": "GitHub",
+    "resume": "이력서 PDF"
+  },
+  "about": {
+    "photoAlt": "권승현 프로필 사진",
+    "email": "EMAIL",
+    "phone": "PHONE",
+    "location": "LOCATION",
+    "github": "GitHub ↗",
+    "resume": "이력서 PDF ↓",
+    "phoneAria": "전화 {{phone}}"
+  },
+  "block": {
+    "stack": "기술 스택",
+    "duties": "담당 업무",
+    "highlights": "구현",
+    "issues": "이슈 & 해결",
+    "problem": "문제",
+    "solution": "해결",
+    "education": "학력"
+  },
+  "footer": {
+    "toTop": "맨 위로 ↑"
+  }
+}

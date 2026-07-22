@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { Education } from './Education.jsx';
-import { education } from '../../content.js';
+import { getContent } from '../../content.js';
+
+const education = getContent('ko').education;
 
 describe('Education', () => {
   it('교육 기관과 기간을 렌더한다', () => {

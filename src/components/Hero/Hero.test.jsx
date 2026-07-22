@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { Hero } from './Hero.jsx';
-import { profile } from '../../content.js';
+import { getContent } from '../../content.js';
+
+const profile = getContent('ko').profile;
 
 describe('Hero', () => {
   it('이름과 타이틀을 렌더한다', () => {

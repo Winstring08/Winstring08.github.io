@@ -1,7 +1,8 @@
-import { education } from '../../content.js';
+import { useContent } from '../../hooks/useContent.js';
 import styles from './Education.module.css';
 
 export function Education() {
+  const { education } = useContent();
   return (
     <ul className={styles.list}>
       {education.map((item, i) => (

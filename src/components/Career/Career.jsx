@@ -1,7 +1,8 @@
-import { career } from '../../content.js';
+import { useContent } from '../../hooks/useContent.js';
 import styles from './Career.module.css';
 
 export function Career() {
+  const { career } = useContent();
   return (
     <ol className={styles.timeline}>
       {career.map((item, i) => (

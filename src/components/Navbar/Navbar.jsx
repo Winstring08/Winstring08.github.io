@@ -1,9 +1,11 @@
 import { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { sections, sectionIds } from '../../sections.js';
 import { useActiveSection } from '../../hooks/useActiveSection.js';
 import styles from './Navbar.module.css';
 
 export function Navbar() {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const active = useActiveSection(sectionIds);
 
@@ -25,7 +27,7 @@ export function Navbar() {
           ☰
         </button>
         <ul className={`${styles.links} ${open ? styles.linksOpen : ''}`}>
-          {sections.map(({ id, label }) => (
+          {sections.map(({ id, labelKey }) => (
             <li key={id}>
               <a
                 href={`#${id}`}
@@ -33,7 +35,7 @@ export function Navbar() {
                 aria-current={active === id ? 'true' : undefined}
                 onClick={close}
               >
-                {label}
+                {t(labelKey)}
               </a>
             </li>
           ))}

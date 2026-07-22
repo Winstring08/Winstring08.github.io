@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { Projects } from './Projects.jsx';
-import { projects } from '../../content.js';
+import { getContent } from '../../content.js';
+
+const projects = getContent('ko').projects;
 
 describe('Projects', () => {
   it('모든 프로젝트 제목과 라벨이 붙은 외부 링크를 렌더한다', () => {

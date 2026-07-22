@@ -1,8 +1,9 @@
-import { profile } from '../../content.js';
+import { useContent } from '../../hooks/useContent.js';
 import { Button } from '../ui/Button.jsx';
 import styles from './Hero.module.css';
 
 export function Hero() {
+  const { profile } = useContent();
   return (
     <section id="top" className={styles.hero}>
       <p className={`${styles.eyebrow} type-label-mono`}>{profile.title}</p>

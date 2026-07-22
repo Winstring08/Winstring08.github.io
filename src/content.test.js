@@ -1,14 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import {
-  profile,
-  skills,
-  career,
-  projects,
-  education,
-  validateProfile,
-  validateProjects,
-  ContentError,
-} from './content.js';
+import { getContent, validateProfile, validateProjects, ContentError } from './content.js';
+
+const { profile, skills, career, projects, education } = getContent('ko');
 
 describe('content 검증 seam', () => {
   it('실제 콘텐츠는 검증을 통과하고 필수 필드를 갖는다', () => {
@@ -32,19 +25,67 @@ describe('content 검증 seam', () => {
     const p = validateProfile({
       name: 'n',
       title: 't',
+      heroSummary: 's',
+      heroHighlights: ['a', 'b', 'c'],
+      aboutParagraphs: ['p1', 'p2'],
+      photo: '/x.jpg',
       tagline: 'g',
       about: 'a',
       interests: [],
       email: 'x@y.com',
       github: 'https://github.com/x',
-      // phone, location, resumeUrl 없음
+      // phone, location, resumePdf 없음
     });
     expect(p.phone).toBeNull();
     expect(p.location).toBeNull();
-    expect(p.resumeUrl).toBeNull();
+    expect(p.resumePdf).toBeNull();
   });
 
   it('ContentError 타입으로 던진다', () => {
     expect(() => validateProfile(null)).toThrow(ContentError);
+  });
+});
+
+import { content } from './content.js';
+
+describe('ko/en 콘텐츠 대칭성', () => {
+  it('두 언어가 같은 최상위 키를 갖는다', () => {
+    expect(Object.keys(content.ko).sort()).toEqual(Object.keys(content.en).sort());
+  });
+
+  it('profile이 두 언어에서 같은 필드 집합을 갖는다', () => {
+    expect(Object.keys(content.ko.profile).sort()).toEqual(Object.keys(content.en.profile).sort());
+  });
+
+  it('projects 개수와 순서가 두 언어에서 같다', () => {
+    expect(content.en.projects).toHaveLength(content.ko.projects.length);
+    expect(content.en.projects.map((p) => p.title)).toEqual(content.ko.projects.map((p) => p.title));
+  });
+
+  it('education 개수가 두 언어에서 같다', () => {
+    expect(content.en.education).toHaveLength(content.ko.education.length);
+  });
+
+  it('getContent는 지역 코드를 2글자로 좁힌다', () => {
+    expect(getContent('en-US')).toBe(content.en);
+    expect(getContent('ko-KR')).toBe(content.ko);
+  });
+
+  it('getContent는 모르는 언어에서 한국어로 폴백한다', () => {
+    expect(getContent('fr')).toBe(content.ko);
+    expect(getContent(undefined)).toBe(content.ko);
+  });
+});
+
+describe('locale 리소스 대칭성', () => {
+  const flatten = (obj, prefix = '') =>
+    Object.entries(obj).flatMap(([k, v]) =>
+      typeof v === 'object' && v !== null ? flatten(v, `${prefix}${k}.`) : [`${prefix}${k}`],
+    );
+
+  it('ko.json과 en.json이 같은 키 집합을 갖는다', async () => {
+    const ko = (await import('./locales/ko.json')).default;
+    const en = (await import('./locales/en.json')).default;
+    expect(flatten(en).sort()).toEqual(flatten(ko).sort());
   });
 });

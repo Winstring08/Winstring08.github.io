@@ -1,10 +1,15 @@
-import { profile as rawProfile } from './data/profile.js';
-import { skills as rawSkills } from './data/skills.js';
-import { career as rawCareer } from './data/career.js';
-import { projects as rawProjects } from './data/projects.js';
-import { education as rawEducation } from './data/education.js';
+import { profile as koProfile } from './data/ko/profile.js';
+import { skills as koSkills } from './data/ko/skills.js';
+import { career as koCareer } from './data/ko/career.js';
+import { projects as koProjects } from './data/ko/projects.js';
+import { education as koEducation } from './data/ko/education.js';
+import { profile as enProfile } from './data/en/profile.js';
+import { skills as enSkills } from './data/en/skills.js';
+import { career as enCareer } from './data/en/career.js';
+import { projects as enProjects } from './data/en/projects.js';
+import { education as enEducation } from './data/en/education.js';
 
-// 콘텐츠 seam(single interface): src/data/*.js 원본을 검증·정규화한 뒤 re-export한다.
+// 콘텐츠 seam(single interface): src/data/{ko,en}/*.js 원본을 검증·정규화한 뒤 re-export한다.
 // 손편집으로 shape가 깨지면 이 파일을 import하는 순간(dev/build/test) 명확한 메시지로 즉시 실패한다(fail-fast).
 // 컴포넌트는 raw data가 아니라 여기서 나온 검증된 모델만 소비한다 → shape 지식이 이 한 곳으로 모인다.
 
@@ -44,14 +49,19 @@ export function validateProfile(raw) {
   return {
     name: str(raw.name, 'profile.name'),
     title: str(raw.title, 'profile.title'),
-    tagline: str(raw.tagline, 'profile.tagline'),
-    about: str(raw.about, 'profile.about'),
+    heroSummary: str(raw.heroSummary, 'profile.heroSummary'),
+    heroHighlights: strArray(raw.heroHighlights, 'profile.heroHighlights', { min: 3 }),
+    aboutParagraphs: strArray(raw.aboutParagraphs, 'profile.aboutParagraphs', { min: 2 }),
+    photo: str(raw.photo, 'profile.photo'),
+    resumePdf: optStr(raw.resumePdf),
     interests: strArray(raw.interests ?? [], 'profile.interests'),
     email,
     github: str(raw.github, 'profile.github'),
     phone: optStr(raw.phone),
     location: optStr(raw.location),
-    resumeUrl: optStr(raw.resumeUrl),
+    // 레거시: Task 6·7에서 제거된다.
+    tagline: str(raw.tagline, 'profile.tagline'),
+    about: str(raw.about, 'profile.about'),
   };
 }
 
@@ -136,8 +146,35 @@ export function validateEducation(raw) {
   }));
 }
 
-export const profile = validateProfile(rawProfile);
-export const skills = validateSkills(rawSkills);
-export const career = validateCareer(rawCareer);
-export const projects = validateProjects(rawProjects);
-export const education = validateEducation(rawEducation);
+function validateAll(raw, lang) {
+  try {
+    return {
+      profile: validateProfile(raw.profile),
+      skills: validateSkills(raw.skills),
+      career: validateCareer(raw.career),
+      projects: validateProjects(raw.projects),
+      education: validateEducation(raw.education),
+    };
+  } catch (e) {
+    // 어느 언어에서 깨졌는지 모르면 5개 파일을 다 뒤져야 한다.
+    throw new ContentError(`[${lang}] ${e.message}`);
+  }
+}
+
+// ko/en 두 벌을 모듈 로드 시점에 모두 검증한다.
+// 한국어만 고치고 영어를 빠뜨리면 dev/build/test가 즉시 실패한다.
+export const content = {
+  ko: validateAll(
+    { profile: koProfile, skills: koSkills, career: koCareer, projects: koProjects, education: koEducation },
+    'ko',
+  ),
+  en: validateAll(
+    { profile: enProfile, skills: enSkills, career: enCareer, projects: enProjects, education: enEducation },
+    'en',
+  ),
+};
+
+export function getContent(lang) {
+  const short = typeof lang === 'string' ? lang.slice(0, 2).toLowerCase() : '';
+  return content[short] ?? content.ko;
+}

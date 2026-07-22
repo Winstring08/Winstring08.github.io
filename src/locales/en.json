@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "title": "Seunghyun Kwon · Full-Stack Developer Portfolio",
+    "description": "Portfolio of Seunghyun Kwon, a full-stack developer working across server APIs, web interfaces, and infrastructure operations."
+  },
+  "section": {
+    "about": "About",
+    "skills": "Skills",
+    "career": "Career",
+    "projects": "Projects",
+    "education": "Education",
+    "contact": "Contact"
+  },
+  "nav": {
+    "label": "Main menu",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "language": "Select language",
+    "themeToDark": "Switch to dark mode",
+    "themeToLight": "Switch to light mode"
+  },
+  "hero": {
+    "contact": "Get in touch",
+    "github": "GitHub",
+    "resume": "Resume PDF"
+  },
+  "about": {
+    "photoAlt": "Profile photo of Seunghyun Kwon",
+    "email": "EMAIL",
+    "phone": "PHONE",
+    "location": "LOCATION",
+    "github": "GitHub ↗",
+    "resume": "Resume PDF ↓",
+    "phoneAria": "Phone {{phone}}"
+  },
+  "block": {
+    "stack": "Tech Stack",
+    "duties": "Responsibilities",
+    "highlights": "Implementation",
+    "issues": "Issues & Solutions",
+    "problem": "Issue",
+    "solution": "Solution",
+    "education": "Education"
+  },
+  "footer": {
+    "toTop": "Back to top ↑"
+  }
+}

@@ -1,8 +1,9 @@
-import { skills } from '../../content.js';
+import { useContent } from '../../hooks/useContent.js';
 import { Chip } from '../ui/Chip.jsx';
 import styles from './Skills.module.css';
 
 export function Skills() {
+  const { skills } = useContent();
   return (
     <div className={styles.groups}>
       {skills.map((g) => (
