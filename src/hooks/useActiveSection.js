@@ -13,28 +13,45 @@ export function useActiveSection(ids) {
 
     const NAVBAR = 64;
     const line = NAVBAR + 24; // 트리거 라인: navbar 바로 아래
+    const last = ids[ids.length - 1];
 
-    const update = () => {
+    const measure = () => {
       // 페이지 바닥에서는 마지막 섹션을 활성으로 본다(짧은 마지막 섹션이 라인까지 못 올라오는 경우).
       const atBottom =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       if (atBottom) {
-        setActive(ids[ids.length - 1]);
+        setActive(last);
         return;
       }
+      // 뒤에서부터 훑어 라인을 통과한 첫 섹션에서 멈춘다(= 통과한 마지막 섹션). 대부분 1~2회 측정으로 끝난다.
       let current = null;
-      for (const el of els) {
-        if (el.getBoundingClientRect().top <= line) current = el.id;
+      for (let i = els.length - 1; i >= 0; i -= 1) {
+        if (els[i].getBoundingClientRect().top <= line) {
+          current = els[i].id;
+          break;
+        }
       }
       setActive(current);
     };
 
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    // 스크롤 이벤트는 프레임당 여러 번 올 수 있고 getBoundingClientRect()는 강제 레이아웃을 유발한다.
+    // rAF로 한 프레임에 한 번만 측정해 스크롤 중 레이아웃 스래싱을 막는다.
+    let frame = 0;
+    const schedule = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        measure();
+      });
+    };
+
+    measure();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
     return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);

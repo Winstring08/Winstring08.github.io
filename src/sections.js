@@ -18,3 +18,6 @@ export const sections = [
   { id: 'education', label: 'Education', alt: false, Body: Education },
   { id: 'contact', label: 'Contact', alt: true, Body: Contact },
 ];
+
+// 앵커 id만 뽑은 뷰. 모듈 레벨에서 한 번만 만들어 렌더마다 새 배열이 생기지 않게 한다.
+export const sectionIds = sections.map((s) => s.id);

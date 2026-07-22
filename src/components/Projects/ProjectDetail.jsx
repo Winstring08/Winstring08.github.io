@@ -9,15 +9,15 @@ export function ProjectDetail({ project }) {
       <header className={styles.header}>
         <div>
           <h3 className={`${styles.title} type-headline-sm`}>{project.title}</h3>
-          {meta && <p className={`${styles.meta} type-label-mono`}>{meta}</p>}
+          {meta ? <p className={`${styles.meta} type-label-mono`}>{meta}</p> : null}
         </div>
-        {project.links.length > 0 && (
+        {project.links.length > 0 ? (
           <div className={styles.links}>
             {project.links.map((l) => (
               <a key={l.url} className="type-label-md" href={l.url} target="_blank" rel="noreferrer">{l.label} ↗</a>
             ))}
           </div>
-        )}
+        ) : null}
       </header>
 
       <p className={`${styles.summary} type-body-lg`}>{project.summary}</p>
@@ -36,7 +36,7 @@ export function ProjectDetail({ project }) {
         </dl>
       </section>
 
-      {project.highlights.length > 0 && (
+      {project.highlights.length > 0 ? (
         <section className={styles.block}>
           <h4 className={`${styles.blockTitle} type-label-md`}>구현</h4>
           <ul className={styles.highlights}>
@@ -45,9 +45,9 @@ export function ProjectDetail({ project }) {
             ))}
           </ul>
         </section>
-      )}
+      ) : null}
 
-      {project.problems.length > 0 && (
+      {project.problems.length > 0 ? (
         <section className={styles.block}>
           <h4 className={`${styles.blockTitle} type-label-md`}>이슈 &amp; 해결</h4>
           <div className={styles.problems}>
@@ -65,7 +65,7 @@ export function ProjectDetail({ project }) {
             ))}
           </div>
         </section>
-      )}
+      ) : null}
     </article>
   );
 }

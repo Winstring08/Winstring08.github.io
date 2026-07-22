@@ -10,7 +10,7 @@ export function Section({ id, title, alt = false, children }) {
       className={`${styles.section} ${alt ? styles.alt : ''} ${visible ? styles.visible : ''}`}
     >
       <div className={styles.inner}>
-        {title && <h2 className={`${styles.title} type-headline-lg`}>{title}</h2>}
+        {title ? <h2 className={`${styles.title} type-headline-lg`}>{title}</h2> : null}
         {children}
       </div>
     </section>
