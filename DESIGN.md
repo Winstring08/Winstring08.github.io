@@ -22,7 +22,7 @@ colorsDark:
   secondary: "#9BA1AC"
   tertiary: "#3B82F6"
   tertiary-hover: "#60A5FA"
-  tertiary-soft: "#16233A"
+  tertiary-soft: "#121B2C"
   neutral: "#16181D"
   surface: "#0F1115"
   on-surface: "#E8EAED"
