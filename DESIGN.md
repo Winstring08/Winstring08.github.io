@@ -13,9 +13,25 @@ colors:
   on-surface: "#111827"
   on-primary: "#FFFFFF"
   border: "#E5E7EB"
+  border-strong: "#D1D5DB"
   text-muted: "#6B7280"
   text-subtle: "#9CA3AF"
   error: "#DC2626"
+colorsDark:
+  primary: "#E8EAED"
+  secondary: "#9BA1AC"
+  tertiary: "#3B82F6"
+  tertiary-hover: "#60A5FA"
+  tertiary-soft: "#16233A"
+  neutral: "#16181D"
+  surface: "#0F1115"
+  on-surface: "#E8EAED"
+  on-primary: "#0F1115"
+  border: "#2A2E37"
+  border-strong: "#3A3F4A"
+  text-muted: "#9BA1AC"
+  text-subtle: "#7C8391"
+  error: "#F87171"
 typography:
   display:
     fontFamily: Pretendard
@@ -77,6 +93,7 @@ spacing:
   margin: 32px
   section: 96px
   container: 1080px
+  screen: 100svh
 rounded:
   sm: 6px
   md: 10px
@@ -85,6 +102,8 @@ components:
   navbar:
     backgroundColor: "{colors.surface}"
     height: 64px
+    brandSize: 20px
+    linkSize: 16px
   button-primary:
     backgroundColor: "{colors.tertiary}"
     textColor: "{colors.on-primary}"
@@ -102,11 +121,11 @@ components:
   button-secondary-hover:
     backgroundColor: "{colors.neutral}"
   chip:
-    backgroundColor: "{colors.neutral}"
-    textColor: "{colors.text-muted}"
-    border: "1px solid {colors.border}"
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary}"
+    border: "1px solid {colors.border-strong}"
     typography: "{typography.label-mono}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     padding: 4px 12px
   card:
     backgroundColor: "{colors.surface}"

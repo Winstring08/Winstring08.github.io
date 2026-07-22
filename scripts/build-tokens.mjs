@@ -41,6 +41,15 @@ export function tokensToCss(tokens) {
   }
   lines.push('}');
 
+  const dark = tokens.colorsDark ?? null;
+  if (dark && Object.keys(dark).length > 0) {
+    lines.push('', '[data-theme="dark"] {');
+    for (const [name, value] of Object.entries(dark)) {
+      lines.push(`  --color-${name}: ${resolveRef(value, tokens)};`);
+    }
+    lines.push('}');
+  }
+
   const cssProp = {
     fontFamily: 'font-family', fontSize: 'font-size', fontWeight: 'font-weight',
     lineHeight: 'line-height', letterSpacing: 'letter-spacing',

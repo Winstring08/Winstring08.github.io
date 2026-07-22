@@ -47,3 +47,37 @@ describe('tokensToCss', () => {
     expect(css).toContain('--font-mono: JetBrains Mono');
   });
 });
+
+describe('다크 테마 토큰', () => {
+  const tokens = {
+    colors: { surface: '#FFFFFF', primary: '#111827' },
+    colorsDark: { surface: '#0F1115', primary: '#E8EAED' },
+    spacing: { md: '16px' },
+    rounded: { sm: '6px' },
+  };
+
+  it('colorsDark를 [data-theme="dark"] 블록으로 내보낸다', () => {
+    const css = tokensToCss(tokens);
+    expect(css).toContain('[data-theme="dark"] {');
+    expect(css).toContain('--color-surface: #0F1115;');
+    expect(css).toContain('--color-primary: #E8EAED;');
+  });
+
+  it('라이트 값은 :root에 그대로 남는다', () => {
+    const css = tokensToCss(tokens);
+    const root = css.slice(css.indexOf(':root {'), css.indexOf('[data-theme="dark"] {'));
+    expect(root).toContain('--color-surface: #FFFFFF;');
+  });
+
+  it('spacing과 rounded는 다크 블록에 중복되지 않는다', () => {
+    const css = tokensToCss(tokens);
+    const dark = css.slice(css.indexOf('[data-theme="dark"] {'));
+    expect(dark).not.toContain('--space-md');
+    expect(dark).not.toContain('--radius-sm');
+  });
+
+  it('colorsDark가 없으면 다크 블록을 만들지 않는다', () => {
+    const css = tokensToCss({ colors: { surface: '#FFFFFF' } });
+    expect(css).not.toContain('[data-theme="dark"]');
+  });
+});
