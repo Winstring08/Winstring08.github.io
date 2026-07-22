@@ -14,6 +14,8 @@ export const profile = {
     'At Innotium, a security platform company, I built Spring Boot server APIs and admin web systems, resolving problems that surfaced in live production environments. I now design and operate an authentication-focused SaaS on Docker-based infrastructure with a CI/CD pipeline.',
   ],
   photo: '/profile.jpg',
+  // 영문 이력서 PDF가 릴리스에 올라가면 아래 주소로 바꾼다.
+  // 'https://github.com/Winstring08/Winstring08.github.io/releases/latest/download/resume-en.pdf'
   resumePdf: null,
 
   interests: ['Auth & Security', 'Server Performance', 'DevOps & Infrastructure'],

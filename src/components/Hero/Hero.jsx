@@ -26,6 +26,17 @@ export function Hero() {
         <Button as="a" href={profile.github} variant="secondary" target="_blank" rel="noreferrer">
           {t('hero.github')}
         </Button>
+        {profile.resumePdf ? (
+          <Button
+            as="a"
+            href={profile.resumePdf}
+            variant="secondary"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t('hero.resume')}
+          </Button>
+        ) : null}
       </div>
     </section>
   );

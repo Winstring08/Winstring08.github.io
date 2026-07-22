@@ -14,7 +14,8 @@ export const profile = {
     '보안 플랫폼 기업 이노티움에서 Spring Boot 기반 서버 API와 관리자 웹을 개발하며 실제 운영 환경에서 발생하는 문제를 해결해왔습니다. 현재는 인증·보안 중심 SaaS를 Docker 기반 인프라와 CI/CD 위에서 직접 설계하고 운영하고 있습니다.',
   ],
   photo: '/profile.jpg',
-  resumePdf: null,
+  resumePdf:
+    'https://github.com/Winstring08/Winstring08.github.io/releases/latest/download/resume-ko.pdf',
 
   interests: ['인증·보안', '서버 성능 개선', 'DevOps·인프라'],
   email: 'r46t8yh547@gmail.com',

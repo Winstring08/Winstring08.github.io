@@ -43,4 +43,12 @@ describe('About', () => {
     render(<About />);
     expect(screen.getByText(profile.interests[0])).toBeInTheDocument();
   });
+
+  it('resumePdf가 있으면 이력서 PDF 링크를 렌더한다', () => {
+    render(<About />);
+    expect(screen.getByRole('link', { name: '이력서 PDF ↓' })).toHaveAttribute(
+      'href',
+      profile.resumePdf,
+    );
+  });
 });

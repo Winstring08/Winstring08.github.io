@@ -55,6 +55,17 @@ export function About() {
           <Button as="a" href={profile.github} variant="secondary" target="_blank" rel="noreferrer">
             {t('about.github')}
           </Button>
+          {profile.resumePdf ? (
+            <Button
+              as="a"
+              href={profile.resumePdf}
+              variant="secondary"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t('about.resume')}
+            </Button>
+          ) : null}
         </div>
       </aside>
 

@@ -34,4 +34,17 @@ describe('Hero', () => {
     render(<Hero />);
     expect(screen.getByRole('link', { name: '연락하기' })).toHaveAttribute('href', '#about');
   });
+
+  it('resumePdf가 있으면 이력서 PDF 링크를 렌더한다', () => {
+    render(<Hero />);
+    const link = screen.getByRole('link', { name: '이력서 PDF' });
+    expect(link).toHaveAttribute('href', profile.resumePdf);
+    expect(link).toHaveAttribute('target', '_blank');
+  });
+
+  it('영어 모드에서 resumePdf가 null이면 링크를 렌더하지 않는다', async () => {
+    await i18n.changeLanguage('en');
+    render(<Hero />);
+    expect(screen.queryByRole('link', { name: 'Resume PDF' })).toBeNull();
+  });
 });
