@@ -9,7 +9,7 @@ export function Education() {
         <li key={i} className={styles.item}>
           <span className={`${styles.period} type-label-mono`}>{item.period}</span>
           <div>
-            <h3 className={`${styles.name} type-label-md`}>{item.name}</h3>
+            <h4 className={`${styles.name} type-label-md`}>{item.name}</h4>
             <p className={`${styles.desc} type-body-md`}>{item.desc}</p>
           </div>
         </li>
