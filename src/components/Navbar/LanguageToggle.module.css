@@ -1,0 +1,24 @@
+.group {
+  display: flex;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.item {
+  padding: var(--space-xs) var(--space-sm);
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.item:hover {
+  background: var(--color-neutral);
+}
+
+.active {
+  background: var(--color-tertiary-soft);
+  color: var(--color-tertiary);
+}

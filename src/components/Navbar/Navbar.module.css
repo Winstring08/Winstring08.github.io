@@ -22,29 +22,50 @@
 
 .brand {
   font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
 }
 
 .links {
   display: flex;
+  align-items: center;
   gap: var(--space-lg);
+  margin: 0;
 }
 
 .links a {
   color: var(--color-text-muted);
+  transition: color 0.18s ease;
 }
 
-.links a:hover {
-  color: var(--color-tertiary);
-}
-
+.links a:hover,
 .links a.active {
   color: var(--color-tertiary);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-left: var(--space-md);
+  border-left: 1px solid var(--color-border);
+}
+
+.langInMenu {
+  display: none;
 }
 
 .toggle {
   display: none;
   background: none;
   border: none;
+  color: var(--color-primary);
   cursor: pointer;
 }
 
@@ -53,12 +74,27 @@
     display: block;
   }
 
+  .langOnDesktop {
+    display: none;
+  }
+
+  .langInMenu {
+    display: block;
+    margin-top: var(--space-sm);
+  }
+
+  .controls {
+    padding-left: 0;
+    border-left: none;
+  }
+
   .links {
     position: absolute;
     top: var(--space-xl);
     left: 0;
     right: 0;
     flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-md);
     padding: var(--space-md);
     background: var(--color-surface);
