@@ -1,4 +1,4 @@
-# 전체 화면 섹션 개편 설계
+# 전체 화면 섹션 개편 + 다크 모드 · 다국어 · 이력서 다운로드 설계
 
 작성일: 2026-07-23
 브랜치: `feat/portfolio-site`
@@ -7,26 +7,42 @@
 
 현재 사이트는 섹션마다 높이가 제각각이라, 스크롤을 멈춘 위치에서 한 섹션의 일부와 다음 섹션의 일부가 동시에 잘려 보인다. 검토자 입장에서 어수선하고, 각 섹션이 하나의 완결된 단위로 읽히지 않는다.
 
-여기에 더해 콘텐츠 쪽 문제가 겹쳐 있다. Contact가 About과 분리되어 있어 인적사항이 페이지 끝까지 가야 나오고, Skills 칩이 섹션 배경과 같은 색이라 눈에 들어오지 않으며, Career는 항목이 하나뿐인데 타임라인 장식만 남아 있고 내용도 얇다.
+여기에 콘텐츠 문제가 겹쳐 있다. Contact가 About과 분리되어 있어 인적사항이 페이지 끝까지 가야 나오고, Skills 칩이 섹션 배경과 같은 색이라 눈에 들어오지 않으며, Career는 항목이 하나뿐인데 타임라인 장식만 남아 있고 내용도 얇다.
+
+여기에 더해 다크 모드, 한국어/영어 다국어, 이력서 PDF 다운로드를 함께 넣는다.
 
 ## 목표
 
 1. 모든 섹션이 최소 화면 높이만큼을 차지해, 스크롤 정지 위치와 무관하게 한 섹션이 온전히 보인다.
 2. 늘어난 높이가 빈 여백으로 남지 않도록 각 섹션의 타이포와 레이아웃을 다시 짠다.
 3. 이력서 원문의 내용을 살려 Career와 Hero의 정보량을 채운다.
+4. 한국어/영어를 전환할 수 있고, 영문 링크를 따로 공유할 수 있다.
+5. 시스템 설정을 따르는 다크 모드를 제공하고, 수동으로 덮어쓸 수 있다.
+6. 별도 저장소 Releases에 올린 이력서 PDF를 사이트 수정 없이 최신본으로 내려받을 수 있다.
 
 ## 비목표
 
-- 다크 모드, 다국어, PDF 다운로드 등 새 기능 추가
 - 프로젝트 데이터 내용 변경 (Compass / Fruit Fruit는 현행 유지)
 - 배포 파이프라인 변경
+- 검색 노출(SEO) 최적화를 위한 언어별 정적 경로 분리
+
+## 작업 순서
+
+레이아웃 개편과 다국어를 **한 번에** 진행한다. 다국어는 `profile.js`·`career.js`의 모든 문자열을 건드리고 레이아웃 개편도 같은 파일을 새로 쓰기 때문에, 나눠서 하면 데이터 파일을 두 번 재작성하게 된다. 다크 모드와 PDF는 데이터 shape와 무관하므로 그 뒤에 얹는다.
+
+```
+1. 디자인 토큰 (라이트 + 다크 이중화)
+2. 레이아웃 + 다국어 (데이터 재작성, 한 번에)
+3. 다크 모드 배선 (토글, FOUC 방지)
+4. 이력서 PDF 다운로드
+```
 
 ---
 
 ## 1. 페이지 구조
 
 ```
-Navbar (고정 64px)
+Navbar (고정 64px)   ← 언어 토글 · 테마 토글 추가
   Hero      #top       요약 한 문장 + 핵심 이력 3문장 + CTA      surface
   About     #about     사진·인적사항 | 소개글                    surface
   Skills    #skills    기술 스택 4그룹                          neutral
@@ -66,9 +82,11 @@ Footer
 - **낮은 화면 예외**: `@media (height < 700px)`에서 `min-height: auto`, `padding-block: var(--space-xl)`로 푼다. 가로 모드 모바일이나 작은 노트북에서 100svh를 강제하면 글자가 뭉치고 잘린다.
 - `prefers-reduced-motion` 및 기존 IntersectionObserver 진입 애니메이션은 그대로 유지한다.
 
-## 3. 디자인 토큰 변경 (`DESIGN.md`)
+## 3. 디자인 토큰
 
-컴포넌트에 임의 값을 넣지 않기 위해 토큰을 먼저 고친다.
+컴포넌트에 임의 값을 넣지 않기 위해 `DESIGN.md` frontmatter를 먼저 고친다.
+
+### 3-1. 라이트 팔레트 변경
 
 | 항목 | 현재 | 변경 후 | 이유 |
 |---|---|---|---|
@@ -83,7 +101,41 @@ Footer
 
 `rounded.sm`(6px)은 이미 정의된 토큰이라 새 값 추가가 아니다. "각진 모서리와 둥근 모서리를 섞지 않는다"는 규칙과 충돌하지 않는다 — 6px도 둥근 계열이고, 카드 10px와는 위계 차이만 갖는다.
 
-`DESIGN.md` 본문의 Components 절(Chip, Navbar 설명)과 Layout 절(섹션 높이 정책)도 같이 갱신한다.
+### 3-2. 다크 팔레트 (신규 `colorsDark` 블록)
+
+| 토큰 | 라이트 | 다크 |
+|---|---|---|
+| `surface` | #FFFFFF | **#0F1115** |
+| `neutral` | #F7F8FA | **#16181D** |
+| `primary` | #111827 | **#E8EAED** |
+| `secondary` | #6B7280 | **#9BA1AC** |
+| `on-surface` | #111827 | **#E8EAED** |
+| `on-primary` | #FFFFFF | **#0F1115** |
+| `text-muted` | #6B7280 | **#9BA1AC** |
+| `text-subtle` | #9CA3AF | **#7C8391** |
+| `border` | #E5E7EB | **#2A2E37** |
+| `border-strong` | #D1D5DB | **#3A3F4A** |
+| `tertiary` | #2563EB | **#3B82F6** |
+| `tertiary-hover` | #1D4ED8 | **#60A5FA** |
+| `tertiary-soft` | #EFF4FE | **#16233A** |
+| `error` | #DC2626 | **#F87171** |
+
+방향은 **짙은 차콜**이다. 순수 검정이 아닌 이유는 흰 텍스트와의 대비가 과해 장문 가독성이 떨어지고, 간격으로 만든 여백감이 사라지기 때문이다. `tertiary`는 어두운 배경에서 #2563EB의 대비가 부족해 한 단계 밝힌다.
+
+`scripts/build-tokens.mjs`의 `tokensToCss()`가 `colors` → `:root`, `colorsDark` → `[data-theme="dark"]` 두 벌의 CSS 변수를 생성하도록 확장한다. `spacing`·`rounded`·`typography`는 테마와 무관하므로 `:root`에만 남긴다. `scripts/build-tokens.test.js`에 다크 블록 생성 검증을 추가한다.
+
+**다크 모드에 한해 컴포넌트 CSS는 한 줄도 바뀌지 않는다** — 이미 전부 `var(--color-*)`를 쓰고 있어 토큰 층에서만 처리하면 끝난다. 디자인 토큰을 강제한 규약의 배당금이다.
+
+### 3-3. 주의: `components` 블록은 CSS를 생성하지 않는다
+
+`tokensToCss()`는 `colors`·`spacing`·`rounded`·`typography`만 CSS로 내보낸다. `DESIGN.md`의 `components` 블록(chip, button, card 등)은 **문서일 뿐 자동 반영되지 않는다.** 따라서 3-1의 칩 변경은 두 곳을 함께 고쳐야 한다.
+
+1. `DESIGN.md`의 `components.chip.*` — 문서상의 단일 출처
+2. `src/components/ui/Chip.module.css` — 실제 적용
+
+`border-strong`은 신규 색 토큰이므로 `colors` 블록에 추가되어 자동으로 `--color-border-strong` 변수가 생성된다. `Chip.module.css`는 그 변수를 참조하면 된다.
+
+`DESIGN.md` 본문의 Colors·Components·Layout 절도 위 내용에 맞춰 갱신한다.
 
 ## 4. Hero
 
@@ -102,7 +154,7 @@ Footer
    했습니다.           운영 중입니다.      했습니다.
    ─────────────    ─────────────    ─────────────
 
-        [ 연락하기 ]  [ GitHub ]
+     [ 연락하기 ]  [ GitHub ]  [ 이력서 PDF ]
 ```
 
 **요약 문장 확정본**
@@ -123,6 +175,7 @@ Footer
 - 각 칸은 위아래 `1px solid var(--color-border)` 구분선만 갖는다. `경력·프로젝트·성과` 같은 이름표는 붙이지 않는다 — 세 문장은 분류 체계를 읽히지 않고 그냥 읽히면 된다.
 - 모바일(`width <= 640px`)에서 1열로 붕괴하고, 이때 칸 사이 구분선은 아래쪽만 남긴다.
 - CTA `연락하기`는 `#about`을 가리킨다 (`#contact` 소멸).
+- CTA 3개 중 파란 primary는 `연락하기` 하나뿐이다. `GitHub`·`이력서 PDF`는 보조(ghost) 버튼으로, "액센트는 화면당 가장 중요한 액션 하나에만"이라는 규칙을 지킨다.
 
 ## 5. About
 
@@ -132,7 +185,7 @@ Footer
 - 증명사진: 3:4 비율, `rounded.md`, `1px solid var(--color-border)`
 - 이름: `headline-sm`
 - 인적사항 3줄: `label-mono` 라벨(EMAIL / PHONE / LOCATION) + `body-sm` 값
-- GitHub 보조 버튼(ghost)
+- `GitHub ↗` · `이력서 PDF ↓` 보조 버튼 2개
 
 **우 컬럼**
 - 1문단(`body-lg`): 정체성 — 문제를 구조적으로 분석하고 개선하는 개발자
@@ -140,10 +193,11 @@ Footer
 - 관심 영역 칩 3개(`인증·보안`, `서버 성능 개선`, `DevOps·인프라`)
 
 **사진 처리**
-- 원본: `C:\Users\r46t8\OneDrive\바탕 화면\집\짤\재료\KakaoTalk_20250630_011716595.jpg`
+- 원본: `C:/Users/r46t8/OneDrive/바탕 화면/집/짤/재료/KakaoTalk_20250630_011716595.jpg`
 - 배치: `public/profile.jpg`로 복사
-- `<img>`에 `width`/`height` 속성을 명시해 레이아웃 시프트를 막고, `alt="권승현 프로필 사진"`을 단다
+- `<img>`에 `width`/`height` 속성을 명시해 레이아웃 시프트를 막고, `alt`는 i18n 키로 처리한다
 - `loading="eager"` — 첫 화면 근처라 지연 로딩하지 않는다
+- **다크 모드**: 흰 배경 증명사진이 밝은 사각형으로 튄다. `border` + `border-radius`로 감싸 의도된 요소처럼 보이게 한다. 사진 자체에 필터를 걸어 어둡게 만들지 않는다 — 얼굴 색이 왜곡된다.
 
 **모바일**: 1열로 붕괴. 사진이 위, 소개글이 아래. 사진 최대 폭 `200px`로 제한해 화면을 잡아먹지 않게 한다.
 
@@ -157,8 +211,7 @@ Footer
 
 **칩** (3절 토큰 변경의 결과):
 - 모양: 6px 라운드 사각형 (캡슐 아님)
-- 배경 `surface`(#FFFFFF), 텍스트 `primary`, 테두리 `border-strong`(#D1D5DB)
-- Skills 섹션 배경이 `neutral`이라 흰 칩이 확실히 떠오른다
+- 배경 `surface`, 텍스트 `primary`, 테두리 `border-strong`
 
 **`Chip`에 `tone` prop 추가**: 기본값은 `surface` 배경, `tone="soft"`는 `neutral` 배경으로 반전한다. **규칙은 하나다 — 칩 배경은 자기 부모 배경과 한 단계 차이가 나야 한다.**
 
@@ -167,6 +220,8 @@ Footer
 | Skills 섹션 | `neutral` | 기본 | `surface` |
 | ProjectDetail 카드 | `surface` | `soft` | `neutral` |
 | CareerDetail 카드 | `neutral` (7절 참조) | 기본 | `surface` |
+
+이 관계는 다크 팔레트에서도 그대로 성립한다 — `surface`(#0F1115)와 `neutral`(#16181D)이 라이트와 같은 방향의 한 단계 차이를 유지하기 때문이다.
 
 ## 7. Career
 
@@ -213,7 +268,7 @@ KOSTA           2022.09 – 2023.02   Spring Framework 개발자 양성과정 �
 
 **공통 컴포넌트 추출**: `기술 스택` 렌더와 `이슈 & 해결` 렌더는 `ProjectDetail`과 완전히 동일하다. `ui/TechStack.jsx`, `ui/ProblemSolution.jsx`로 추출해 `ProjectDetail`과 `CareerDetail`이 공유한다. `ProjectDetail.jsx`가 이미 커진 상태라 분리 신호로 본다.
 
-- `TechStack`: `{ group, items }[]`를 받아 그룹 라벨 + 칩 목록을 그린다
+- `TechStack`: `{ group, items }[]`와 `tone`을 받아 그룹 라벨 + 칩 목록을 그린다
 - `ProblemSolution`: `{ problem, solution }[]`를 받아 좌측 border가 있는 문제/해결 쌍을 그린다. `해결` 라벨에 `tertiary` 강조
 
 **학력**: 구분선 아래 2행. KOSTA를 위에 두는 현재 순서를 유지한다 — 시간 역순이지만 개발과 직접 연관된 항목이 먼저 오는 것이 검토자에게 유용하다.
@@ -225,12 +280,191 @@ KOSTA           2022.09 – 2023.02   Spring Framework 개발자 양성과정 �
 | 이름(brand) | 14px / 700 | **20px / 700** |
 | 링크 | 14px / 500 | **16px / 500** |
 | 높이 | 64px | 유지 |
+| 언어 토글 | — | **`KO / EN` 세그먼트 신규** |
+| 테마 토글 | — | **아이콘 버튼 신규** |
 
 20px 텍스트는 64px 높이 안에서 여유롭다. 링크가 4개(About/Skills/Career/Projects)로 줄어 16px로 키워도 데스크톱 가로 폭이 넘치지 않는다. 폰트 웨이트는 400/500/600/700 4종 제한을 계속 지킨다.
 
-## 9. 데이터 변경
+컨트롤 2개는 링크 그룹과 `1px` 세로 구분선(`border`)으로 나눈다.
 
-**`src/data/profile.js`**
+**모바일**: 링크와 언어 토글은 햄버거 메뉴 안으로 들어간다. **테마 토글만 햄버거 밖에 남긴다** — 눈이 부신 상태에서 메뉴를 열어 찾게 하는 것은 가혹하다.
+
+두 토글 모두 `:focus-visible` 아웃라인과 `aria-label`(i18n 처리)을 갖는다. 언어 세그먼트는 `role="group"`, 현재 언어 버튼에 `aria-current="true"`를 단다.
+
+---
+
+## 9. 다국어 (react-i18next)
+
+**추가 의존성**: `i18next`, `react-i18next`
+
+`AGENTS.md`의 "외부 UI 라이브러리 없이 직접 구현"은 UI 컴포넌트를 뜻하므로 충돌은 아니다. 오해를 막기 위해 규약에 "i18n은 예외로 `react-i18next`를 쓴다" 한 줄을 추가한다.
+
+### 9-1. 두 층 분리
+
+| 층 | 내용 | 위치 |
+|---|---|---|
+| UI 문자열 | 버튼 라벨, 섹션 제목, `기술 스택`·`담당 업무`·`이슈 & 해결`·`학력` 같은 고정 문구, `aria-label`, `alt` | `src/locales/{ko,en}.json` — i18next 리소스 |
+| 이력서 콘텐츠 | Hero 문장, About 문단, Career 업무·이슈, 프로젝트 상세, 학력 | `src/data/{ko,en}/*.js` |
+
+이력서 콘텐츠를 i18next 평면 키에 밀어넣지 않는 이유는, `career.duties[0].items[2]` 같은 중첩 구조가 번역 키로 바뀌면 읽을 수도 고칠 수도 없어지기 때문이다. `content.js`의 fail-fast 검증도 유지하고 싶다.
+
+### 9-2. 디렉터리 구조
+
+```
+src/
+  locales/
+    ko.json          UI 문자열
+    en.json
+  data/
+    ko/  profile.js career.js education.js projects.js skills.js
+    en/  profile.js career.js education.js projects.js skills.js
+  content.js         getContent(lang) — ko/en 두 벌을 모듈 로드 시점에 검증
+  i18n.js            i18next 초기화
+```
+
+`skills.js`는 기술명 목록이라 번역이 거의 필요 없지만(`Java`, `Docker` 등), 그룹 라벨(`Backend`, `Infra & DevOps`)이 있으므로 동일하게 언어별로 둔다. 구조의 일관성이 예외를 두는 이득보다 크다.
+
+### 9-3. `content.js` 변경
+
+현재는 모듈 로드 시 단일 언어를 검증해 re-export한다. 이걸 언어별로 확장한다.
+
+```js
+export const content = {
+  ko: validateAll(koData),
+  en: validateAll(enData),
+};
+export function getContent(lang) { … }
+```
+
+- **ko/en 두 벌 모두 모듈 로드 시점에 검증한다.** 한국어만 고치고 영어를 빠뜨리면 dev/build/test가 즉시 `ContentError`로 실패한다. 두 언어가 어긋나는 것을 막는 게 이 구조의 핵심이다.
+- validator 시그니처 변경:
+  - `validateProfile`: `tagline`·`about` 검사 제거. `heroSummary`(문자열), `heroHighlights`(문자열 배열, `min: 3`), `aboutParagraphs`(문자열 배열, `min: 2`), `photo`(문자열) 검사 추가
+  - `validateCareer`: `desc` 검사 제거. `durationLabel`(문자열), `stack`(기존 `validateStack` 재사용), `duties`(`{ title, items }` 배열 — 새 `validateDuties` 헬퍼 추가), `problems`(기존 `validateProblems` 재사용) 검사 추가
+  - `validateStack` / `validateProblems`는 이미 파일 스코프 헬퍼라 그대로 재사용한다
+- 컴포넌트는 `useContent()` 훅으로 현재 언어의 검증된 콘텐츠를 받는다. `useTranslation()`은 UI 문자열에만 쓴다.
+
+### 9-4. 언어 결정과 동기화
+
+**결정 순서**: `?lang=` → `localStorage` → `navigator.language` → `ko`
+
+`?lang=`에 `ko`/`en` 외의 값이 오면 무시하고 다음 단계로 넘어간다.
+
+**전환 시 함께 갱신하는 것**
+- `<html lang>` 속성
+- `document.title`, `<meta name="description">`
+- URL 쿼리 — `history.replaceState`로 `?lang=`을 갱신한다. `pushState`가 아닌 이유는 뒤로 가기가 언어 전환 이력으로 채워지면 안 되기 때문이다.
+- `localStorage`
+
+### 9-5. 영문 번역
+
+영문판은 초벌 번역 후 사용자 검토를 거친다. 분량은 Hero 4문장 + About 2문단 + Career 업무·이슈 10여 개 + 프로젝트 2개 상세.
+
+번역 원칙:
+- 회사명·서비스명은 영문 표기 유지 (`Innotium`, `Compass`, `KOSTA`)
+- 기술명은 번역하지 않는다
+- 학교명은 로마자 표기 + 괄호 원어 병기 (`Seoincheon High School`)
+- 성과 문장은 직역하지 않고 영문 이력서 관용 표현으로 옮긴다 (예: "…를 개선했습니다" → "Reduced … by …")
+
+## 10. 다크 모드
+
+### 10-1. 적용 방식
+
+`<html data-theme="dark">` 속성으로 전환한다. `scripts/build-tokens.mjs`가 생성한 `[data-theme="dark"]` 블록이 `:root` 변수를 덮어쓴다.
+
+### 10-2. 초기값과 FOUC 방지
+
+`index.html` `<head>`에 인라인 스크립트를 둔다. React 마운트 전에 `data-theme`을 확정해야 다크 사용자가 흰 화면 한 프레임을 맞지 않는다.
+
+```html
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      var dark = saved ? saved === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) document.documentElement.dataset.theme = 'dark';
+    } catch (e) {}
+  })();
+</script>
+```
+
+`try/catch`로 감싸는 이유는 시크릿 모드나 저장소 차단 환경에서 `localStorage` 접근이 예외를 던지기 때문이다. 실패해도 라이트 모드로 정상 동작한다.
+
+### 10-3. 토글 동작
+
+- `localStorage.theme`에 값이 **없으면** 시스템 설정(`prefers-color-scheme`)을 따르고, 시스템 설정이 바뀌면 실시간으로 따라간다(`matchMedia` 리스너).
+- 토글을 누르면 그 시점의 선택이 `localStorage`에 **명시적으로 저장**되고, 이후 시스템 설정 변화를 무시한다.
+- 3상태(system/light/dark) UI는 만들지 않는다. 이력서 사이트에서 검토자가 마주칠 결정으로는 과하다.
+
+`useTheme()` 훅이 이 상태를 소유하고, 네비바 토글 버튼이 소비한다.
+
+### 10-4. 다크 모드 대비 재검증
+
+라이트에서 통과한 대비가 다크에서 자동으로 통과하지는 않는다. 아래 조합을 실측한다.
+
+- `text-muted`(#9BA1AC) on `surface`(#0F1115) — 소형 12px 메타 텍스트
+- `text-muted` on `neutral`(#16181D) — 카드 안 메타 텍스트
+- `primary`(#E8EAED) on `neutral` — 칩 텍스트
+- `tertiary`(#3B82F6) on `surface` — 링크·활성 네비 링크
+- `on-primary`(#0F1115) on `tertiary` — primary 버튼 텍스트
+
+기준은 라이트와 동일하다: 본문 4.5:1, 큰 텍스트 3:1.
+
+## 11. 이력서 PDF 다운로드
+
+### 11-1. 구조
+
+PDF는 이 저장소가 아니라 **별도 저장소 `Winstring08/portfolio-download`의 Releases**에 올린다. 그 저장소 루트의 `latest.json`이 현재 최신 파일 URL을 가리키고, 새 PDF를 올릴 때 `latest.json`을 갱신해 push한다. 포트폴리오 사이트는 이 파일만 읽는다.
+
+이 방식의 이득은 **PDF를 갱신할 때 포트폴리오 사이트를 재배포하지 않아도 된다**는 것이다. Compass에서 쓴 패턴과 동일하다.
+
+```json
+{
+  "version": "1.2.0",
+  "updatedAt": "2026-07-23",
+  "files": {
+    "ko": { "url": "https://github.com/Winstring08/portfolio-download/releases/download/v1.2.0/resume-ko.pdf" },
+    "en": { "url": "https://github.com/Winstring08/portfolio-download/releases/download/v1.2.0/resume-en.pdf" }
+  }
+}
+```
+
+### 11-2. 사이트 동작
+
+**소스 URL**
+```
+https://raw.githubusercontent.com/Winstring08/portfolio-download/main/latest.json?t=<Date.now()>
+```
+
+`raw.githubusercontent.com`은 CORS를 허용하므로 GitHub Pages에서 바로 읽힌다. CDN 캐시가 약 5분이라 새 PDF를 올려도 반영이 늦을 수 있어 `?t=` 캐시 버스터를 붙인다.
+
+**가져오는 시점**: 페이지 마운트 직후 백그라운드에서 한 번. 클릭 시점에 네트워크를 기다리지 않으므로 첫 클릭이 즉시 반응한다.
+
+**실패 처리**: fetch 실패, JSON 파싱 실패, `files[lang].url` 부재 중 어느 것이든 발생하면 버튼 링크를 저장소 Releases 페이지로 폴백한다.
+
+```
+https://github.com/Winstring08/portfolio-download/releases/latest
+```
+
+버튼을 숨기지 않는 이유는, 일시적인 네트워크 문제로 이력서 버튼이 통째로 사라지면 검토자가 그 존재조차 모르게 되기 때문이다. 폴백 링크는 최소한 사람이 직접 받을 수 있는 곳으로 데려간다.
+
+**언어 연동**: 현재 언어(`ko`/`en`)에 해당하는 URL을 쓴다. `latest.json`에 해당 언어 항목이 없으면 그 언어에서는 Releases 폴백을 쓴다.
+
+**로딩 중**: 응답 전에는 버튼을 Releases 폴백 링크로 두고 활성 상태를 유지한다. 스피너나 비활성 상태를 만들지 않는다 — 어느 쪽이든 클릭하면 이력서에 도달하기 때문이다.
+
+### 11-3. 구현 위치
+
+`src/hooks/useResumeLink.js` — `{ url, isFallback }`을 반환한다. Hero와 About 두 곳의 버튼이 같은 훅을 쓴다. fetch는 훅 안에서 모듈 스코프 캐시로 1회만 수행해, 두 컴포넌트가 요청을 두 번 보내지 않게 한다.
+
+### 11-4. 별도 저장소 준비 (이 저장소 밖 작업)
+
+`Winstring08/portfolio-download`는 사용자가 직접 만든다. 사이트 구현은 이 저장소가 아직 없어도 폴백 경로로 정상 동작하므로 순서 의존성이 없다.
+
+---
+
+## 12. 데이터 변경
+
+**`src/data/{ko,en}/profile.js`**
 ```js
 {
   name, title,
@@ -241,9 +475,9 @@ KOSTA           2022.09 – 2023.02   Spring Framework 개발자 양성과정 �
   interests, email, phone, location, github,
 }
 ```
-기존 `tagline`, `about`은 위 필드로 대체되어 제거된다.
+기존 `tagline`, `about`, `resumeUrl`은 제거된다. `resumeUrl`은 `useResumeLink`가 대체한다.
 
-**`src/data/career.js`**
+**`src/data/{ko,en}/career.js`**
 ```js
 [{
   period, durationLabel, role, org,
@@ -253,40 +487,41 @@ KOSTA           2022.09 – 2023.02   Spring Framework 개발자 양성과정 �
 }]
 ```
 
-**`src/data/education.js`**: 변경 없음.
+**`src/data/{ko,en}/education.js`**: 필드 구조 변경 없음. 영문판 추가.
 
-**`src/sections.js`**: 6개 → 4개 (`about`, `skills`, `career`, `projects`).
+**`src/data/{ko,en}/projects.js`**, **`skills.js`**: 필드 구조 변경 없음. 영문판 추가.
 
-### `src/content.js` (검증 seam)
+**`src/sections.js`**: 6개 → 4개. `label`은 i18n 키로 바뀐다(네비바 링크 텍스트와 `<Section>` 제목이 언어를 따라야 함).
 
-`src/content.js`는 `src/data/*.js`를 검증·정규화해 re-export하는 단일 통로다. 컴포넌트는 raw data가 아니라 이 파일이 내보낸 모델만 소비하므로, 데이터 shape 변경은 반드시 여기 validator를 함께 고쳐야 한다. 고치지 않으면 dev/build/test 시작 시점에 `ContentError`로 즉시 실패한다 — 이 fail-fast 동작은 유지한다.
-
-- `validateProfile`: `tagline`·`about` 검사 제거. `heroSummary`(문자열), `heroHighlights`(문자열 배열, `min: 3`), `aboutParagraphs`(문자열 배열, `min: 2`), `photo`(문자열) 검사 추가
-- `validateCareer`: `desc` 검사 제거. `durationLabel`(문자열), `stack`(기존 `validateStack` 재사용), `duties`(`{ title, items }` 배열 — 새 `validateDuties` 헬퍼 추가), `problems`(기존 `validateProblems` 재사용) 검사 추가
-- `validateStack` / `validateProblems`는 이미 파일 스코프 헬퍼라 그대로 재사용한다. 프로젝트 전용이 아니므로 이름 변경 없음
-- `src/content.test.js`에 새 필드 누락 시 `ContentError`가 나는지 검증을 추가한다
-
-## 10. 테스트
+## 13. 테스트
 
 - `Contact.test.jsx` 삭제. 연락처(이메일·전화·주소·GitHub) 렌더 검증을 `About.test.jsx`로 이관
-- `About.test.jsx`: 사진 `alt` 텍스트, 소개 2문단, 인적사항 3줄, GitHub 링크 `href` 검증 추가
-- `Hero.test.jsx`: 요약 문장 1개 + 핵심 이력 3개 렌더 검증
+- `About.test.jsx`: 사진 `alt`, 소개 2문단, 인적사항 3줄, GitHub·PDF 링크 `href` 검증
+- `Hero.test.jsx`: 요약 문장 1개 + 핵심 이력 3개 + CTA 3개 렌더 검증
 - `Career.test.jsx`: 기술 스택 그룹, 담당 업무 대분류, 이슈&해결 쌍, 학력 2행 렌더 검증
-- `ui.test.jsx`: `Chip`의 `tone="soft"` 분기 검증. 새 `TechStack`, `ProblemSolution` 렌더 검증 추가
-- `useActiveSection.test.jsx`: 섹션 목록 4개 기준으로 갱신
 - `Education.test.jsx`: 유지. Career 안에서 렌더되더라도 컴포넌트 자체 테스트는 독립적이다
-- `App.test.jsx`: 앵커 섹션 4개가 렌더되고 `#contact`가 없는지 검증하도록 갱신
-- `src/content.test.js`: 위 검증 seam 절 참조
-- 높이 정책은 순수 CSS라 단위 테스트하지 않는다. 브라우저에서 데스크톱·모바일 뷰포트 스크린샷으로 확인한다
+- `Navbar.test.jsx`: 언어 토글 클릭 시 언어 전환, 테마 토글 클릭 시 `data-theme` 변경 검증
+- `ui.test.jsx`: `Chip`의 `tone` 분기, 새 `TechStack`·`ProblemSolution` 렌더 검증
+- `useActiveSection.test.jsx`: 섹션 목록 4개 기준으로 갱신
+- `App.test.jsx`: 앵커 섹션 4개 렌더, `#contact` 부재 검증
+- `src/content.test.js`: 새 필드 누락 시 `ContentError` 검증. **ko/en 두 벌이 같은 키 집합을 갖는지 검증하는 테스트를 추가한다** — 번역 누락을 잡는 가장 값싼 안전망이다
+- `src/hooks/useTheme.test.jsx` (신규): `localStorage` 없을 때 시스템 설정 추종, 토글 후 명시적 저장, `localStorage` 접근 예외 시 라이트 폴백
+- `src/hooks/useResumeLink.test.jsx` (신규): 정상 응답 시 URL 반환, fetch 실패 시 Releases 폴백, 해당 언어 키 부재 시 폴백, 두 번 호출해도 fetch는 1회
+- `scripts/build-tokens.test.js`: `colorsDark`에서 `[data-theme="dark"]` 블록이 생성되는지, `spacing`·`rounded`가 다크 블록에 중복되지 않는지 검증
+- 높이 정책은 순수 CSS라 단위 테스트하지 않는다. 브라우저 스크린샷으로 확인한다
 
-## 11. 검증 방법
+## 14. 검증 방법
 
 1. `npm test` 전체 통과
 2. `npm run lint:css` 통과
-3. 개발 서버에서 데스크톱(1280×720)·모바일(375×812)·낮은 화면(1280×600) 3개 뷰포트로 각 섹션 스크린샷을 찍어, 스크롤 정지 위치와 무관하게 한 섹션이 온전히 보이는지 육안 확인
-4. 대비 확인: 칩 텍스트, 학력 소형 텍스트가 4.5:1 이상인지 확인
-5. 키보드 Tab 순회로 네비바 → Hero CTA → About GitHub → 프로젝트 링크까지 `:focus-visible` 아웃라인이 보이는지 확인
+3. 개발 서버에서 **라이트/다크 × 한국어/영어 4가지 조합**으로, 데스크톱(1280×720)·모바일(375×812)·낮은 화면(1280×600) 3개 뷰포트 스크린샷. 스크롤 정지 위치와 무관하게 한 섹션이 온전히 보이는지 육안 확인
+4. 대비 실측: 라이트·다크 각각에서 칩 텍스트, 학력 소형 텍스트, `text-muted` 메타 텍스트가 4.5:1 이상인지 확인 (10-4절 목록)
+5. 키보드 Tab 순회로 네비바 링크 → 언어 토글 → 테마 토글 → Hero CTA 3개 → About 버튼 2개 → 프로젝트 링크까지 `:focus-visible` 아웃라인 확인
+6. `?lang=en`으로 직접 접속 시 영문으로 뜨는지, 토글 후 새로고침해도 유지되는지 확인
+7. 다크 모드로 로드 시 흰 화면 깜빡임(FOUC)이 없는지 확인
+8. `latest.json`이 없는 상태(저장소 미생성)에서 PDF 버튼이 Releases 페이지로 폴백하는지 확인
 
 ## 미결 사항
 
-없음. 구현 착수 가능.
+- **영문 번역 검토**: 초벌 번역 후 사용자 확인이 필요하다. 구현을 막지는 않는다.
+- **`Winstring08/portfolio-download` 저장소**: 사용자가 별도로 생성한다. 없어도 사이트는 폴백으로 동작하므로 구현 순서에 영향 없다.
