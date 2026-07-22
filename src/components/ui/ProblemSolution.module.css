@@ -1,0 +1,29 @@
+.problems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.problem {
+  border-left: 2px solid var(--color-border);
+  padding-left: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: baseline;
+}
+
+.tagProblem {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.tagSolution {
+  color: var(--color-tertiary);
+  flex-shrink: 0;
+}

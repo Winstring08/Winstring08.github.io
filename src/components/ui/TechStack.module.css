@@ -1,0 +1,32 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(72px, 96px) 1fr;
+  gap: var(--space-md);
+  align-items: start;
+}
+
+.group {
+  color: var(--color-text-muted);
+  padding-top: var(--space-xs);
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+}
+
+@media (width <= 640px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+  }
+}
