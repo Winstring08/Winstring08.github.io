@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 const STORAGE_KEY = 'theme';
 const QUERY = '(prefers-color-scheme: dark)';
@@ -21,8 +21,13 @@ function systemTheme() {
 // 사용자가 한 번이라도 토글하면 그 선택을 고정한다(pinned).
 // 3상태(system/light/dark) UI는 만들지 않는다 — 이력서 사이트에서 과한 결정이다.
 export function useTheme() {
-  const [pinned, setPinned] = useState(() => readStored() !== null);
-  const [theme, setTheme] = useState(() => readStored() ?? systemTheme());
+  // readStored()는 storage 접근을 동반하므로 마운트 시 한 번만 호출해 재사용한다.
+  const storedRef = useRef(undefined);
+  if (storedRef.current === undefined) storedRef.current = readStored();
+  const stored = storedRef.current;
+
+  const [pinned, setPinned] = useState(() => stored !== null);
+  const [theme, setTheme] = useState(() => stored ?? systemTheme());
 
   useEffect(() => {
     if (pinned) return undefined;

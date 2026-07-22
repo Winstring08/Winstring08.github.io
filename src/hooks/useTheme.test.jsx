@@ -68,6 +68,17 @@ describe('useTheme', () => {
     expect(result.current.theme).toBe('dark');
   });
 
+  it('저장값이 dark/light가 아니면(예: auto) 시스템 설정을 따르고 고정되지 않는다', () => {
+    const mq = mockMatchMedia(true);
+    localStorage.setItem('theme', 'auto');
+    const { result } = renderHook(() => useTheme());
+    expect(result.current.theme).toBe('dark');
+
+    act(() => mq.emit(false));
+
+    expect(result.current.theme).toBe('light');
+  });
+
   it('localStorage 접근이 막혀도 라이트로 동작한다', () => {
     mockMatchMedia(false);
     const spy = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
