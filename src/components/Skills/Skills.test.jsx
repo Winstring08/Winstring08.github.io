@@ -1,11 +1,27 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { Skills } from './Skills.jsx';
+import { getContent } from '../../content.js';
+import i18n from '../../i18n.js';
+
+const skills = getContent('ko').skills;
 
 describe('Skills', () => {
-  it('그룹명과 기술 항목을 렌더한다', () => {
+  beforeEach(async () => {
+    await i18n.changeLanguage('ko');
+  });
+
+  it('그룹 제목을 heading으로 렌더한다', () => {
     render(<Skills />);
-    expect(screen.getByText('Frontend')).toBeInTheDocument();
-    expect(screen.getByText('React')).toBeInTheDocument();
+    skills.forEach((g) => {
+      expect(screen.getByRole('heading', { name: g.group })).toBeInTheDocument();
+    });
+  });
+
+  it('모든 기술 항목을 렌더한다', () => {
+    render(<Skills />);
+    skills[0].items.forEach((it) => {
+      expect(screen.getByText(it)).toBeInTheDocument();
+    });
   });
 });

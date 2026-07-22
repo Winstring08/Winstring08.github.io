@@ -29,7 +29,7 @@ export function ProjectDetail({ project }) {
             <div key={g.group} className={styles.stackRow}>
               <dt className={`${styles.stackGroup} type-label-md`}>{g.group}</dt>
               <dd className={styles.stackItems}>
-                {g.items.map((it) => <Chip key={it}>{it}</Chip>)}
+                {g.items.map((it) => <Chip key={it} tone="soft">{it}</Chip>)}
               </dd>
             </div>
           ))}

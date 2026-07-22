@@ -17,3 +17,16 @@ describe('ui atoms', () => {
     expect(screen.getByText('React')).toBeInTheDocument();
   });
 });
+
+describe('Chip', () => {
+  it('기본 tone에서는 soft 클래스를 붙이지 않는다', () => {
+    const { container } = render(<Chip>Java</Chip>);
+    const chip = container.firstChild;
+    expect(chip.className).not.toMatch(/soft/);
+  });
+
+  it('tone="soft"에서 soft 클래스를 붙인다', () => {
+    const { container } = render(<Chip tone="soft">Java</Chip>);
+    expect(container.firstChild.className).toMatch(/soft/);
+  });
+});

@@ -8,7 +8,7 @@ export function Skills() {
     <div className={styles.groups}>
       {skills.map((g) => (
         <div key={g.group} className={styles.group}>
-          <h3 className={`${styles.groupTitle} type-label-md`}>{g.group}</h3>
+          <h3 className={`${styles.groupTitle} type-headline-sm`}>{g.group}</h3>
           <div className={styles.chips}>
             {g.items.map((it) => <Chip key={it}>{it}</Chip>)}
           </div>

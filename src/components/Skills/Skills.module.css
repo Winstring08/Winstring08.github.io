@@ -1,16 +1,30 @@
+/* 4열로 납작하게 퍼지면 세로가 비어 보인다.
+   2×2로 바꾸면 높이가 두 배가 되고 각 그룹이 덩어리로 읽힌다. */
 .groups {
   display: grid;
-  gap: var(--space-lg);
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-xl) var(--space-lg);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
 }
 
 .groupTitle {
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-md);
+  color: var(--color-primary);
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
+}
+
+@media (width <= 640px) {
+  .groups {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
 }
