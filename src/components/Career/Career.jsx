@@ -1,20 +1,23 @@
+import { useTranslation } from 'react-i18next';
 import { useContent } from '../../hooks/useContent.js';
+import { Education } from '../Education/Education.jsx';
+import { CareerDetail } from './CareerDetail.jsx';
 import styles from './Career.module.css';
 
 export function Career() {
+  const { t } = useTranslation();
   const { career } = useContent();
+
   return (
-    <ol className={styles.timeline}>
-      {career.map((item, i) => (
-        <li key={i} className={styles.item}>
-          <span className={`${styles.period} type-label-mono`}>{item.period}</span>
-          <div>
-            <h3 className={`${styles.role} type-headline-sm`}>{item.role}</h3>
-            <p className={`${styles.org} type-label-md`}>{item.org}</p>
-            <p className={`${styles.desc} type-body-md`}>{item.desc}</p>
-          </div>
-        </li>
+    <div className={styles.wrap}>
+      {career.map((item) => (
+        <CareerDetail key={item.org} item={item} />
       ))}
-    </ol>
+
+      <section className={styles.education}>
+        <h3 className={`${styles.educationTitle} type-label-md`}>{t('block.education')}</h3>
+        <Education />
+      </section>
+    </div>
   );
 }

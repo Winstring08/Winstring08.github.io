@@ -1,50 +1,17 @@
-.timeline {
+.wrap {
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
-  border-left: 1px solid var(--color-border);
-  padding-left: var(--space-lg);
 }
 
-.item {
-  display: grid;
-  grid-template-columns: minmax(120px, 160px) 1fr;
+.education {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-md);
-  position: relative;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
 }
 
-.item::before {
-  content: '';
-  position: absolute;
-  left: calc(var(--space-lg) * -1 - var(--space-xs));
-  top: var(--space-xs);
-  width: var(--space-sm);
-  height: var(--space-sm);
-  border-radius: var(--radius-full);
-  background: var(--color-tertiary);
-}
-
-.period {
+.educationTitle {
   color: var(--color-text-muted);
-  padding-top: var(--space-xs);
-}
-
-.role {
-  color: var(--color-primary);
-}
-
-.org {
-  color: var(--color-text-muted);
-  margin: var(--space-xs) 0 var(--space-sm);
-}
-
-.desc {
-  color: var(--color-primary);
-}
-
-@media (width <= 640px) {
-  .item {
-    grid-template-columns: 1fr;
-    gap: var(--space-xs);
-  }
 }

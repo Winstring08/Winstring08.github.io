@@ -1,0 +1,78 @@
+/* Career 섹션은 surface 배경이므로 카드는 neutral로 반전한다.
+   (ProjectDetail이 neutral 섹션 위 surface 카드인 것의 반대) */
+.career {
+  background: var(--color-neutral);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.org {
+  color: var(--color-primary);
+}
+
+.meta {
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+}
+
+.role {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.blockTitle {
+  color: var(--color-text-muted);
+}
+
+.duties {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.duty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.dutyTitle {
+  color: var(--color-primary);
+}
+
+.dutyItems {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  color: var(--color-primary);
+}
+
+.dutyItems li {
+  position: relative;
+  padding-left: var(--space-md);
+}
+
+.dutyItems li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--color-text-subtle);
+}

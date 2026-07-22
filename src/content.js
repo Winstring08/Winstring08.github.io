@@ -78,9 +78,12 @@ export function validateCareer(raw) {
   }
   return raw.map((c, i) => ({
     period: str(c?.period, `career[${i}].period`),
+    durationLabel: str(c?.durationLabel, `career[${i}].durationLabel`),
     role: str(c?.role, `career[${i}].role`),
     org: str(c?.org, `career[${i}].org`),
-    desc: str(c?.desc, `career[${i}].desc`),
+    stack: validateStack(c?.stack, `career[${i}].stack`),
+    duties: validateDuties(c?.duties, `career[${i}].duties`),
+    problems: validateProblems(c?.problems ?? [], `career[${i}].problems`),
   }));
 }
 
@@ -101,6 +104,16 @@ function validateProblems(raw, path) {
   return raw.map((pr, i) => ({
     problem: str(pr?.problem, `${path}[${i}].problem`),
     solution: str(pr?.solution, `${path}[${i}].solution`),
+  }));
+}
+
+function validateDuties(raw, path) {
+  if (!Array.isArray(raw) || raw.length === 0) {
+    throw new ContentError(`content: ${path} 는 비어있지 않은 배열이어야 합니다`);
+  }
+  return raw.map((d, i) => ({
+    title: str(d?.title, `${path}[${i}].title`),
+    items: strArray(d?.items, `${path}[${i}].items`, { min: 1 }),
   }));
 }
 
