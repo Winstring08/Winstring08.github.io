@@ -19,7 +19,8 @@ UI를 구현하거나 수정할 때는 **반드시 `DESIGN.md`의 디자인 토�
 - React 18 + Vite
 - CSS Modules + CSS 변수(디자인 토큰)
 - 프로젝트/스킬/경력 콘텐츠는 `src/data/`의 데이터 파일로 분리
-- 외부 UI 라이브러리 없이 직접 구현
+- 외부 UI 라이브러리 없이 직접 구현 (다국어는 예외: `i18next` + `react-i18next`)
+- 다국어: UI 문자열은 `src/locales/{ko,en}.json`, 이력서 콘텐츠는 `src/data/{ko,en}/*.js`
 - 배포: GitHub Actions → GitHub Pages (`base: '/'`)
 
 ## 원칙

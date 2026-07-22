@@ -160,6 +160,9 @@ components:
 - **Tertiary (#2563EB):** 유일한 액센트인 딥 블루. 인터랙션의 단일 동인으로, 링크·주요 버튼·활성 상태·강조에만 소량 사용한다. `tertiary-hover`(#1D4ED8)는 호버, `tertiary-soft`(#EFF4FE)는 옅은 배경 틴트다.
 - **Neutral (#F7F8FA):** 섹션 교차 배경. 순백 `surface`(#FFFFFF)와 번갈아 써서 스크롤 리듬을 만든다.
 - **Border (#E5E7EB):** 카드·구분선의 얇은 경계.
+- **Border-strong (#D1D5DB):** 칩처럼 배경과 한 단계 차이만으로는 형태가 드러나지 않는 요소의 테두리.
+
+다크 모드는 `colorsDark` 블록이 담당한다. 짙은 차콜(`surface` #0F1115, `neutral` #16181D)을 기반으로 라이트의 무채색 구조를 반전한다. 순수 검정을 쓰지 않는 이유는 흰 텍스트와의 대비가 과해 장문 가독성이 떨어지고 간격으로 만든 여백감이 사라지기 때문이다. 액센트는 어두운 배경에서 대비가 부족한 #2563EB 대신 #3B82F6을 쓴다. 테마 전환은 `<html data-theme="dark">` 속성으로 이뤄지며, 컴포넌트 CSS는 토큰 변수만 참조하므로 수정 대상이 아니다.
 
 액센트 컬러를 바꾸려면 프런트매터의 `tertiary` 계열 3개만 수정하면 전체가 교체된다.
 
@@ -177,11 +180,13 @@ components:
 
 데스크톱은 **최대폭 고정 그리드**(max 1080px), 모바일은 **플루이드**로 흐른다. 좌우 안전 여백은 `clamp(16px, 5vw, 32px)`.
 
-간격은 **8px 스케일**(4px 반 단계 허용)을 엄격히 지켜 리듬을 유지한다. 세로 섹션 여백은 `section`(96px, 모바일에선 축소)을 기준으로 한다. Skills 그리드는 `repeat(auto-fit, minmax(220px, 1fr))`로 데스크톱 2~3열, 태블릿 2열, 모바일 1열로 자연 붕괴한다. **Projects는 상세 정보를 담기 위해 카드 그리드 대신 전체 폭 상세 블록을 세로로 쌓는다.**
+간격은 **8px 스케일**(4px 반 단계 허용)을 엄격히 지켜 리듬을 유지한다. 세로 섹션 여백은 `section`(96px, 모바일에선 축소)을 기준으로 한다. Skills 그리드는 고정 2열(`repeat(2, 1fr)`)로 그룹을 2×2 덩어리로 묶고, 640px 이하에서 1열로 붕괴한다. **Projects는 상세 정보를 담기 위해 카드 그리드 대신 전체 폭 상세 블록을 세로로 쌓는다.**
 
 브레이크포인트: 모바일 `~640px`, 태블릿 `641~1024px`, 데스크톱 `1025px~`.
 
-섹션 순서: Navbar(고정) → Hero → About → Skills → Career → Projects → Education → Contact → Footer.
+모든 섹션은 `min-height: 100svh`(토큰 `spacing.screen`)로 최소 화면 높이를 차지하고 내용을 세로 중앙에 둔다. 내용이 화면보다 길면 자연스럽게 넘어가며, 섹션 내부 스크롤은 만들지 않는다. `vh`가 아니라 `svh`를 쓰는 이유는 모바일에서 주소창 접힘에 따라 높이가 튀기 때문이다. `height < 700px`에서는 이 정책을 풀고 `spacing.xl` 여백으로 돌아간다.
+
+섹션 순서: Navbar(고정) → Hero → About → Skills → Career(학력 포함) → Projects → Footer.
 
 ## Elevation & Depth
 
@@ -191,17 +196,16 @@ components:
 
 ## Shapes
 
-형태 언어는 **부드러운 미니멀리즘**이다. 버튼·카드·입력은 `rounded.md`(10px)로 살짝 둥글려 현대적이되 딱딱하지 않게 한다. 기술 칩만 `rounded.full`로 pill 형태를 취해 텍스트 태그임을 명확히 한다. 한 화면 안에서 각진 모서리와 둥근 모서리를 섞지 않는다.
+형태 언어는 **부드러운 미니멀리즘**이다. 버튼·카드·입력은 `rounded.md`(10px)로 살짝 둥글려 현대적이되 딱딱하지 않게 한다. 기술 칩은 `rounded.sm`(6px)로 카드보다 한 단계 각지게 하여 텍스트 태그임을 명확히 한다. 한 화면 안에서 각진 모서리와 둥근 모서리를 섞지 않는다.
 
 ## Components
 
-- **Navbar:** 상단 고정, 높이 64px, 반투명 `surface` 배경 + 하단 `border`. 섹션 앵커 스크롤, 현재 섹션 링크는 `tertiary`로 강조. 모바일은 햄버거 → 드롭다운.
+- **Navbar:** 상단 고정, 높이 64px, 반투명 `surface` 배경 + 하단 `border`. 이름(20px/700)과 섹션 앵커 링크(16px/500), 우측에 세로 구분선으로 나뉜 `KO/EN` 세그먼트와 테마 토글. 현재 섹션 링크는 `tertiary`로 강조. 모바일은 햄버거 → 드롭다운이며, 테마 토글만 햄버거 밖에 남긴다.
 - **Button (Primary):** `tertiary` 배경 + `on-primary` 텍스트, `rounded.md`, 패딩 12/24px. 호버 시 `tertiary-hover` + `translateY(-1px)`. 화면당 가장 중요한 액션 하나에만 쓴다.
 - **Button (Secondary / ghost):** 투명 배경 + `1px solid border`, `primary` 텍스트. 호버 시 `neutral` 배경.
-- **Chip (기술 뱃지):** `neutral` 배경 + `text-muted` 텍스트 + 얇은 `border`, `label-mono` 타이포, `rounded.full` pill. border는 `neutral` 섹션 배경 위에서도 칩 형태가 드러나도록 한다.
+- **Chip (기술 뱃지):** `surface` 배경 + `primary` 텍스트 + `1px solid border-strong`, `label-mono` 타이포, `rounded.sm`(6px). 캡슐 형태는 쓰지 않는다. 규칙은 하나다 — **칩 배경은 자기 부모 배경과 한 단계 차이가 나야 한다.** `neutral` 섹션 위에서는 기본(surface), `surface` 카드 안에서는 `tone="soft"`(neutral)를 쓴다.
 - **Project detail (프로젝트 상세):** 프로젝트는 이 사이트의 핵심이라 카드가 아닌 **전체 폭 상세 블록**으로 렌더한다. `surface` 배경 + `1px solid border`, `rounded.md`, 넉넉한 패딩. 구성: 헤더(`headline-sm` 제목 · `label-mono` 메타[기간·인원·역할] · 라벨 링크[예: 서비스·GitHub]) → 한 줄 요약(`body-lg`) → **기술 스택**(그룹 라벨 + 버전 포함 칩) → **구현**(불릿 목록) → **이슈 & 해결**(문제/해결 쌍, 좌측 `border`, '해결' 라벨에 `tertiary` 강조). 정적 블록이므로 호버 상승·그림자는 쓰지 않는다.
-- **Career 타임라인:** 좌측 세로선(`border`) + 노드. 각 항목은 기간(`label-mono`, `text-muted`) · 역할/회사 · 설명. (`text-subtle`은 12px 소형 텍스트에서 4.5:1 대비를 못 맞춰 `text-muted`를 쓴다.)
-- **Input (Contact):** `surface` 배경 + `border`, `rounded.md`, 패딩 12/16px. 포커스 시 `tertiary` 아웃라인.
+- **Career 상세:** 항목이 하나뿐이라 타임라인 대신 전체 폭 상세 블록을 쓴다. Career 섹션이 `surface` 배경이므로 카드는 `neutral` + `1px solid border`로 반전한다(Project 상세의 반대). 구성: 헤더(회사 · 기간·기간길이 · 역할) → 기술 스택 → 담당 업무(대분류 + 불릿) → 이슈 & 해결. 하단에 구분선과 학력 2행.
 
 모션: 섹션은 뷰포트 진입 시 `opacity 0→1` + `translateY(16px→0)`을 IntersectionObserver로 1회만 재생. 호버 트랜지션은 0.18s. `prefers-reduced-motion: reduce`에서는 모든 모션을 제거한다.
 
