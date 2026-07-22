@@ -1,5 +1,14 @@
 .section {
+  /* 화면보다 짧은 섹션이 다음 섹션과 한 화면에 걸쳐 잘려 보이는 것을 막는다.
+     min-height이므로 내용이 화면보다 길면(Projects) 자연스럽게 넘어간다.
+     vh가 아니라 svh를 쓴다 — 모바일에서 100vh는 주소창이 접힌 상태 기준이라
+     실제 보이는 영역보다 크게 잡히고, 스크롤 중 높이가 튄다. */
+  min-height: var(--space-screen);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   padding-block: var(--space-section);
+  box-sizing: border-box;
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.3s ease, transform 0.3s ease;
@@ -15,6 +24,7 @@
 }
 
 .inner {
+  width: 100%;
   max-width: var(--space-container);
   margin-inline: auto;
   padding-inline: clamp(var(--space-md), 5vw, var(--space-lg));
@@ -22,4 +32,12 @@
 
 .title {
   margin-bottom: var(--space-lg);
+}
+
+/* 가로 모드 모바일이나 낮은 노트북에서 100svh를 강제하면 글자가 뭉치고 잘린다. */
+@media (height < 700px) {
+  .section {
+    min-height: auto;
+    padding-block: var(--space-xl);
+  }
 }
