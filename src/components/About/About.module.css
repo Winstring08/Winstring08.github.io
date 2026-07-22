@@ -1,11 +1,89 @@
-.lead {
-  max-width: 60ch;
+.grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* 다크 모드에서 흰 배경 증명사진이 밝은 사각형으로 튄다.
+   테두리로 감싸 의도된 요소처럼 보이게 한다. 사진 자체에 필터를 걸지 않는다 —
+   얼굴 색이 왜곡된다. */
+.photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.name {
   color: var(--color-primary);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-xs) var(--space-md);
+  align-items: baseline;
+  margin: 0;
+}
+
+.factLabel {
+  color: var(--color-text-muted);
+}
+
+.factValue {
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.factValue a:hover {
+  color: var(--color-tertiary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.lead {
+  color: var(--color-primary);
+  max-width: 50ch;
+}
+
+.paragraph {
+  color: var(--color-text-muted);
+  max-width: 60ch;
 }
 
 .interests {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
-  margin-top: var(--space-lg);
+  margin-top: var(--space-md);
+}
+
+@media (width <= 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .photo {
+    max-width: 200px;
+  }
 }

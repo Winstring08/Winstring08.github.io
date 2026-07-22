@@ -2,8 +2,6 @@ import { About } from './components/About/About.jsx';
 import { Skills } from './components/Skills/Skills.jsx';
 import { Career } from './components/Career/Career.jsx';
 import { Projects } from './components/Projects/Projects.jsx';
-import { Education } from './components/Education/Education.jsx';
-import { Contact } from './components/Contact/Contact.jsx';
 
 // 페이지 앵커 섹션의 단일 출처(single source of truth).
 // 각 항목: id(앵커 겸 DOM id) · labelKey(Navbar 링크 텍스트 겸 <Section> h2 제목의 i18n 키)
@@ -15,8 +13,6 @@ export const sections = [
   { id: 'skills', labelKey: 'section.skills', alt: true, Body: Skills },
   { id: 'career', labelKey: 'section.career', alt: false, Body: Career },
   { id: 'projects', labelKey: 'section.projects', alt: true, Body: Projects },
-  { id: 'education', labelKey: 'section.education', alt: false, Body: Education },
-  { id: 'contact', labelKey: 'section.contact', alt: true, Body: Contact },
 ];
 
 // 앵커 id만 뽑은 뷰. 모듈 레벨에서 한 번만 만들어 렌더마다 새 배열이 생기지 않게 한다.

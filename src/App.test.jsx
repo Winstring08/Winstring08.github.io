@@ -29,4 +29,12 @@ describe('App', () => {
     const registryIds = sections.map((s) => s.id).sort();
     expect(linkedIds).toEqual(registryIds);
   });
+
+  it('앵커 섹션 4개를 렌더하고 contact 앵커는 없다', () => {
+    const { container } = render(<App />);
+    ['about', 'skills', 'career', 'projects'].forEach((id) => {
+      expect(container.querySelector(`#${id}`)).not.toBeNull();
+    });
+    expect(container.querySelector('#contact')).toBeNull();
+  });
 });
