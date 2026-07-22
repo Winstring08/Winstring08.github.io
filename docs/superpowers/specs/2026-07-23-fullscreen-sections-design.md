@@ -18,7 +18,7 @@
 3. 이력서 원문의 내용을 살려 Career와 Hero의 정보량을 채운다.
 4. 한국어/영어를 전환할 수 있고, 영문 링크를 따로 공유할 수 있다.
 5. 시스템 설정을 따르는 다크 모드를 제공하고, 수동으로 덮어쓸 수 있다.
-6. 별도 저장소 Releases에 올린 이력서 PDF를 사이트 수정 없이 최신본으로 내려받을 수 있다.
+6. 저장소 Releases에 올린 이력서 PDF를 사이트 수정 없이 최신본으로 내려받을 수 있다.
 
 ## 비목표
 
@@ -414,51 +414,36 @@ export function getContent(lang) { … }
 
 ### 11-1. 구조
 
-PDF는 이 저장소가 아니라 **별도 저장소 `Winstring08/portfolio-download`의 Releases**에 올린다. 그 저장소 루트의 `latest.json`이 현재 최신 파일 URL을 가리키고, 새 PDF를 올릴 때 `latest.json`을 갱신해 push한다. 포트폴리오 사이트는 이 파일만 읽는다.
+PDF는 **이 저장소(`Winstring08/Winstring08.github.io`)의 Releases**에 올린다. 별도 저장소도, `latest.json`도, `fetch`도 만들지 않는다.
 
-이 방식의 이득은 **PDF를 갱신할 때 포트폴리오 사이트를 재배포하지 않아도 된다**는 것이다. Compass에서 쓴 패턴과 동일하다.
+GitHub이 최신 릴리스 자산에 대한 고정 URL을 이미 제공하기 때문이다.
 
-```json
-{
-  "version": "1.2.0",
-  "updatedAt": "2026-07-23",
-  "files": {
-    "ko": { "url": "https://github.com/Winstring08/portfolio-download/releases/download/v1.2.0/resume-ko.pdf" },
-    "en": { "url": "https://github.com/Winstring08/portfolio-download/releases/download/v1.2.0/resume-en.pdf" }
-  }
-}
 ```
+https://github.com/Winstring08/Winstring08.github.io/releases/latest/download/resume-ko.pdf
+https://github.com/Winstring08/Winstring08.github.io/releases/latest/download/resume-en.pdf
+```
+
+이 URL은 항상 최신 릴리스에서 해당 파일명을 가진 자산으로 리다이렉트된다. 새 이력서를 올릴 때 **같은 파일명으로 새 릴리스를 만들면** 링크가 자동으로 최신본을 가리킨다. 사이트 코드도, 재배포도 필요 없다.
+
+Compass에서 `latest.json`이 필요했던 것은 설치 파일명에 버전이 박혀 있어(`compass-1.2.0.exe`) 고정 URL을 쓸 수 없었기 때문이다. 이력서 PDF는 파일명을 고정할 수 있으므로 그 제약이 없다.
+
+**제약**: 화면에 버전이나 갱신일을 표시할 수 없다. 이력서 다운로드 버튼에 그 정보가 필요하지 않다고 판단해 받아들인다.
 
 ### 11-2. 사이트 동작
 
-**소스 URL**
-```
-https://raw.githubusercontent.com/Winstring08/portfolio-download/main/latest.json?t=<Date.now()>
-```
+네트워크 요청이 없다. 버튼은 위 URL을 가리키는 평범한 `<a>`다.
 
-`raw.githubusercontent.com`은 CORS를 허용하므로 GitHub Pages에서 바로 읽힌다. CDN 캐시가 약 5분이라 새 PDF를 올려도 반영이 늦을 수 있어 `?t=` 캐시 버스터를 붙인다.
+- 링크 대상이 GitHub 도메인이므로 `download` 속성은 동작하지 않는다(교차 오리진). 대신 `target="_blank" rel="noreferrer"`로 새 탭에서 열고, GitHub의 `Content-Disposition`이 다운로드를 처리하게 둔다.
+- **언어 연동**: 현재 언어에 맞는 파일명을 쓴다. 링크는 `src/data/{ko,en}/profile.js`의 `resumePdf` 필드가 갖는다.
+- **파일이 아직 없는 언어**: `resumePdf`를 `null`로 두면 그 언어에서 버튼을 렌더하지 않는다. 영문 PDF가 준비되기 전에는 EN 모드에서 버튼이 사라진다. 존재하지 않는 자산의 고정 URL은 GitHub 404 페이지로 가므로, 깨진 링크를 보여주느니 숨기는 쪽이 낫다.
 
-**가져오는 시점**: 페이지 마운트 직후 백그라운드에서 한 번. 클릭 시점에 네트워크를 기다리지 않으므로 첫 클릭이 즉시 반응한다.
+`validateProfile`은 `resumePdf`를 `optStr`로 검증한다 — 기존 `resumeUrl`이 쓰던 것과 같은 헬퍼다.
 
-**실패 처리**: fetch 실패, JSON 파싱 실패, `files[lang].url` 부재 중 어느 것이든 발생하면 버튼 링크를 저장소 Releases 페이지로 폴백한다.
+### 11-3. 릴리스 준비 (이 저장소 밖 작업)
 
-```
-https://github.com/Winstring08/portfolio-download/releases/latest
-```
+사용자가 이 저장소에 릴리스를 만들고 `resume-ko.pdf`(및 준비되면 `resume-en.pdf`)를 자산으로 올린다. 파일명은 릴리스마다 동일하게 유지해야 고정 URL이 계속 동작한다.
 
-버튼을 숨기지 않는 이유는, 일시적인 네트워크 문제로 이력서 버튼이 통째로 사라지면 검토자가 그 존재조차 모르게 되기 때문이다. 폴백 링크는 최소한 사람이 직접 받을 수 있는 곳으로 데려간다.
-
-**언어 연동**: 현재 언어(`ko`/`en`)에 해당하는 URL을 쓴다. `latest.json`에 해당 언어 항목이 없으면 그 언어에서는 Releases 폴백을 쓴다.
-
-**로딩 중**: 응답 전에는 버튼을 Releases 폴백 링크로 두고 활성 상태를 유지한다. 스피너나 비활성 상태를 만들지 않는다 — 어느 쪽이든 클릭하면 이력서에 도달하기 때문이다.
-
-### 11-3. 구현 위치
-
-`src/hooks/useResumeLink.js` — `{ url, isFallback }`을 반환한다. Hero와 About 두 곳의 버튼이 같은 훅을 쓴다. fetch는 훅 안에서 모듈 스코프 캐시로 1회만 수행해, 두 컴포넌트가 요청을 두 번 보내지 않게 한다.
-
-### 11-4. 별도 저장소 준비 (이 저장소 밖 작업)
-
-`Winstring08/portfolio-download`는 사용자가 직접 만든다. 사이트 구현은 이 저장소가 아직 없어도 폴백 경로로 정상 동작하므로 순서 의존성이 없다.
+구현과 순서 의존성이 없다 — 릴리스가 없으면 링크가 404로 갈 뿐, 사이트는 정상 동작한다.
 
 ---
 
@@ -472,10 +457,11 @@ https://github.com/Winstring08/portfolio-download/releases/latest
   heroHighlights: [ '보안 플랫폼 기업 …', 'Compass를 …', 'Refresh Token …' ],
   aboutParagraphs: [ '<정체성 문단>', '<경력·현재 문단>' ],
   photo: '/profile.jpg',
+  resumePdf: 'https://github.com/…/releases/latest/download/resume-ko.pdf',
   interests, email, phone, location, github,
 }
 ```
-기존 `tagline`, `about`, `resumeUrl`은 제거된다. `resumeUrl`은 `useResumeLink`가 대체한다.
+기존 `tagline`, `about`은 제거된다. `resumeUrl`은 `resumePdf`로 이름이 바뀌고, 값이 `null`이면 그 언어에서 PDF 버튼을 렌더하지 않는다(11-2절).
 
 **`src/data/{ko,en}/career.js`**
 ```js
@@ -506,7 +492,7 @@ https://github.com/Winstring08/portfolio-download/releases/latest
 - `App.test.jsx`: 앵커 섹션 4개 렌더, `#contact` 부재 검증
 - `src/content.test.js`: 새 필드 누락 시 `ContentError` 검증. **ko/en 두 벌이 같은 키 집합을 갖는지 검증하는 테스트를 추가한다** — 번역 누락을 잡는 가장 값싼 안전망이다
 - `src/hooks/useTheme.test.jsx` (신규): `localStorage` 없을 때 시스템 설정 추종, 토글 후 명시적 저장, `localStorage` 접근 예외 시 라이트 폴백
-- `src/hooks/useResumeLink.test.jsx` (신규): 정상 응답 시 URL 반환, fetch 실패 시 Releases 폴백, 해당 언어 키 부재 시 폴백, 두 번 호출해도 fetch는 1회
+- `Hero.test.jsx` / `About.test.jsx`: `resumePdf`가 `null`인 언어에서 PDF 버튼이 렌더되지 않는지 검증
 - `scripts/build-tokens.test.js`: `colorsDark`에서 `[data-theme="dark"]` 블록이 생성되는지, `spacing`·`rounded`가 다크 블록에 중복되지 않는지 검증
 - 높이 정책은 순수 CSS라 단위 테스트하지 않는다. 브라우저 스크린샷으로 확인한다
 
@@ -519,9 +505,10 @@ https://github.com/Winstring08/portfolio-download/releases/latest
 5. 키보드 Tab 순회로 네비바 링크 → 언어 토글 → 테마 토글 → Hero CTA 3개 → About 버튼 2개 → 프로젝트 링크까지 `:focus-visible` 아웃라인 확인
 6. `?lang=en`으로 직접 접속 시 영문으로 뜨는지, 토글 후 새로고침해도 유지되는지 확인
 7. 다크 모드로 로드 시 흰 화면 깜빡임(FOUC)이 없는지 확인
-8. `latest.json`이 없는 상태(저장소 미생성)에서 PDF 버튼이 Releases 페이지로 폴백하는지 확인
+8. PDF 버튼의 `href`가 `releases/latest/download/resume-{lang}.pdf`를 가리키는지, EN 모드에서 `resumePdf`가 `null`일 때 버튼이 사라지는지 확인
 
 ## 미결 사항
 
 - **영문 번역 검토**: 초벌 번역 후 사용자 확인이 필요하다. 구현을 막지는 않는다.
-- **`Winstring08/portfolio-download` 저장소**: 사용자가 별도로 생성한다. 없어도 사이트는 폴백으로 동작하므로 구현 순서에 영향 없다.
+- **이력서 릴리스 업로드**: 사용자가 이 저장소에 릴리스를 만들고 `resume-ko.pdf`를 올린다. 영문 PDF가 준비되기 전까지 `en/profile.js`의 `resumePdf`는 `null`로 둔다.
+- **원격 저장소 미설정**: 현재 로컬 저장소에 `git remote`가 없다. PDF 고정 URL은 `Winstring08/Winstring08.github.io`를 전제로 적었다(`CLAUDE.md`의 배포 대상 기준). 실제 저장소 이름이 다르면 `profile.js`의 `resumePdf` 값만 고치면 된다.
