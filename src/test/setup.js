@@ -3,13 +3,25 @@ import '@testing-library/jest-dom';
 
 // jsdom의 navigator.language는 'en-US'다. 고정하지 않으면 detectLang()이
 // 영어를 골라 모든 한국어 문자열 검증이 깨진다.
-// setupFiles는 테스트 모듈 그래프보다 먼저 실행되므로, 여기서 저장값을 심으면
-// i18n.js가 초기화될 때 이 값을 읽는다.
 window.localStorage.setItem('lang', 'ko');
+
+// jsdom에는 matchMedia가 없다. useTheme·useReveal이 이 API를 쓰므로 최소 스텁을 심는다.
+// 기본값은 라이트(matches: false). 다크를 테스트할 때는 개별 테스트에서 덮어쓴다.
+if (!window.matchMedia) {
+  window.matchMedia = (query) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false,
+  });
+}
 
 const i18n = (await import('../i18n.js')).default;
 
-// localStorage를 비우는 테스트가 있으므로 매 테스트 전에 언어를 되돌린다.
 beforeEach(async () => {
   await i18n.changeLanguage('ko');
 });
