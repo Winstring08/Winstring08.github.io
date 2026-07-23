@@ -75,7 +75,7 @@ export function About() {
           <p key={p} className={`${styles.paragraph} type-body-md`}>{p}</p>
         ))}
         <div className={styles.interests}>
-          {profile.interests.map((it) => <Chip key={it}>{it}</Chip>)}
+          {profile.interests.map((it) => <Chip key={it} tone="soft">{it}</Chip>)}
         </div>
       </div>
     </div>
