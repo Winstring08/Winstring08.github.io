@@ -1,5 +1,5 @@
 export const profile = {
-  name: 'Seunghyun Kwon',
+  name: 'Seunghyeon Kwon',
   title: 'Full-Stack Developer',
 
   heroSummary:

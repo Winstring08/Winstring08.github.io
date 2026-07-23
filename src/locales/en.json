@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Seunghyun Kwon · Full-Stack Developer Portfolio",
-    "description": "Portfolio of Seunghyun Kwon, a full-stack developer working across server APIs, web interfaces, and infrastructure operations."
+    "title": "Seunghyeon Kwon · Full-Stack Developer Portfolio",
+    "description": "Portfolio of Seunghyeon Kwon, a full-stack developer working across server APIs, web interfaces, and infrastructure operations."
   },
   "section": {
     "about": "About",
@@ -23,7 +23,7 @@
     "resume": "Resume PDF"
   },
   "about": {
-    "photoAlt": "Profile photo of Seunghyun Kwon",
+    "photoAlt": "Profile photo of Seunghyeon Kwon",
     "email": "EMAIL",
     "phone": "PHONE",
     "location": "LOCATION",
