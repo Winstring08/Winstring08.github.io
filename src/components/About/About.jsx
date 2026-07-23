@@ -4,10 +4,13 @@ import { Chip } from '../ui/Chip.jsx';
 import { Button } from '../ui/Button.jsx';
 import styles from './About.module.css';
 
+// 정규식 리터럴은 평가될 때마다 새로 만들어진다. 렌더 경로 밖으로 올린다.
+const NON_DIAL_CHARS = /[^0-9+]/g;
+
 export function About() {
   const { t } = useTranslation();
   const { profile } = useContent();
-  const telHref = profile.phone ? `tel:${profile.phone.replace(/[^0-9+]/g, '')}` : null;
+  const telHref = profile.phone ? `tel:${profile.phone.replace(NON_DIAL_CHARS, '')}` : null;
 
   return (
     <div className={styles.grid}>
