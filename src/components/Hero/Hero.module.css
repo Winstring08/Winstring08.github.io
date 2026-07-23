@@ -1,12 +1,8 @@
+/* 전면 섹션 레이아웃(min-height · 세로 중앙 · 컨테이너 폭 · 좌우 여백 ·
+   짧은 화면에서의 해제)은 ui/Section이 소유한다. 여기에는 Hero 본문의 세로 리듬만 남긴다. */
 .hero {
-  min-height: var(--space-screen);
-  max-width: var(--space-container);
-  margin-inline: auto;
-  padding: var(--space-xl) clamp(var(--space-md), 5vw, var(--space-lg)) var(--space-section);
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: var(--space-md);
 }
 
@@ -60,12 +56,5 @@
 
   .highlight:first-child {
     border-top: 1px solid var(--color-border);
-  }
-}
-
-@media (max-height: 699.98px) {
-  .hero {
-    min-height: auto;
-    padding-block: var(--space-xl);
   }
 }

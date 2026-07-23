@@ -11,6 +11,14 @@ describe('Hero', () => {
     await i18n.changeLanguage('ko');
   });
 
+  // 전면 섹션 정책은 ui/Section이 소유한다. Hero도 예외가 아니다.
+  it('#top 앵커를 가진 Section으로 렌더한다', () => {
+    const { container } = render(<Hero />);
+    const section = container.querySelector('section#top');
+    expect(section).not.toBeNull();
+    expect(section.className).toMatch(/visible/); // reveal={false} — 첫 화면은 즉시 보인다
+  });
+
   it('이름과 타이틀을 렌더한다', () => {
     render(<Hero />);
     expect(screen.getByRole('heading', { level: 1, name: profile.name })).toBeInTheDocument();
