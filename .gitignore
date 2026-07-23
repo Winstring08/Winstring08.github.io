@@ -5,3 +5,7 @@ dist/
 .gstack/
 .claude/settings.local.json
 .vite/
+
+# 이력서 PDF는 저장소가 아니라 Releases 자산으로 배포한다
+이력서.pdf
+resume-ko.pdf
