@@ -24,7 +24,7 @@
   margin: 0;
 }
 
-@media (width <= 640px) {
+@media (max-width: 640px) {
   .row {
     grid-template-columns: 1fr;
     gap: var(--space-xs);

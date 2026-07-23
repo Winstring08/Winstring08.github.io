@@ -69,7 +69,7 @@
   cursor: pointer;
 }
 
-@media (width <= 640px) {
+@media (max-width: 640px) {
   .toggle {
     display: block;
   }

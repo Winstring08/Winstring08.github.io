@@ -48,7 +48,7 @@
   flex-wrap: wrap;
 }
 
-@media (width <= 640px) {
+@media (max-width: 640px) {
   .highlights {
     grid-template-columns: 1fr;
     gap: 0;
@@ -63,7 +63,7 @@
   }
 }
 
-@media (height < 700px) {
+@media (max-height: 699.98px) {
   .hero {
     min-height: auto;
     padding-block: var(--space-xl);

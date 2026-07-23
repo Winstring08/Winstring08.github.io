@@ -35,7 +35,7 @@
 }
 
 /* 가로 모드 모바일이나 낮은 노트북에서 100svh를 강제하면 글자가 뭉치고 잘린다. */
-@media (height < 700px) {
+@media (max-height: 699.98px) {
   .section {
     min-height: auto;
     padding-block: var(--space-xl);

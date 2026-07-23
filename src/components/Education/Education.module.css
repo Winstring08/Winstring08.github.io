@@ -24,7 +24,7 @@
   margin-top: var(--space-xs);
 }
 
-@media (width <= 640px) {
+@media (max-width: 640px) {
   .item {
     grid-template-columns: 1fr;
     gap: var(--space-xs);
