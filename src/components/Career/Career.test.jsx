@@ -4,7 +4,7 @@ import { Career } from './Career.jsx';
 import { getContent } from '../../content.js';
 import i18n from '../../i18n.js';
 
-const { career, education } = getContent('ko');
+const { career } = getContent('ko');
 const item = career[0];
 
 describe('Career', () => {
@@ -41,11 +41,9 @@ describe('Career', () => {
     expect(screen.getByText(item.problems[0].solution)).toBeInTheDocument();
   });
 
-  it('학력을 같은 섹션 안에 렌더한다', () => {
+  // 학력은 About으로 옮겼다. Career에 남아 있으면 중복 렌더다.
+  it('학력을 렌더하지 않는다', () => {
     render(<Career />);
-    expect(screen.getByText('학력')).toBeInTheDocument();
-    education.forEach((e) => {
-      expect(screen.getByRole('heading', { name: e.name })).toBeInTheDocument();
-    });
+    expect(screen.queryByText('학력')).toBeNull();
   });
 });

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useContent } from '../../hooks/useContent.js';
 import { Chip } from '../ui/Chip.jsx';
 import { Button } from '../ui/Button.jsx';
+import { Education } from '../Education/Education.jsx';
 import styles from './About.module.css';
 
 // 정규식 리터럴은 평가될 때마다 새로 만들어진다. 렌더 경로 밖으로 올린다.
@@ -80,6 +81,13 @@ export function About() {
         <div className={styles.interests}>
           {profile.interests.map((it) => <Chip key={it} tone="soft">{it}</Chip>)}
         </div>
+
+        {/* 학력은 Career 카드 아래에 있을 때 밀도 차이 때문에 겉돌았다.
+            분량이 2행뿐이라 인적사항과 함께 About에서 읽히는 편이 자연스럽다. */}
+        <section className={styles.education}>
+          <h3 className={`${styles.educationTitle} type-label-md`}>{t('block.education')}</h3>
+          <Education />
+        </section>
       </div>
     </div>
   );

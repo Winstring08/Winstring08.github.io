@@ -186,7 +186,7 @@ components:
 
 모든 섹션은 `min-height: 100svh`(토큰 `spacing.screen`)로 최소 화면 높이를 차지하고 내용을 세로 중앙에 둔다. 내용이 화면보다 길면 자연스럽게 넘어가며, 섹션 내부 스크롤은 만들지 않는다. `vh`가 아니라 `svh`를 쓰는 이유는 모바일에서 주소창 접힘에 따라 높이가 튀기 때문이다. `height < 700px`에서는 이 정책을 풀고 `spacing.xl` 여백으로 돌아간다.
 
-섹션 순서: Navbar(고정) → Hero → About → Skills → Career(학력 포함) → Projects → Footer.
+섹션 순서: Navbar(고정) → Hero → About(학력 포함) → Skills → Career → Projects → Footer.
 
 ## Elevation & Depth
 
@@ -205,7 +205,7 @@ components:
 - **Button (Secondary / ghost):** 투명 배경 + `1px solid border`, `primary` 텍스트. 호버 시 `neutral` 배경.
 - **Chip (기술 뱃지):** `surface` 배경 + `primary` 텍스트 + `1px solid border-strong`, `label-mono` 타이포, `rounded.sm`(6px). 캡슐 형태는 쓰지 않는다. 규칙은 하나다 — **칩 배경은 자기 부모 배경과 한 단계 차이가 나야 한다.** `neutral` 섹션 위에서는 기본(surface), `surface` 카드 안에서는 `tone="soft"`(neutral)를 쓴다.
 - **Project detail (프로젝트 상세):** 프로젝트는 이 사이트의 핵심이라 카드가 아닌 **전체 폭 상세 블록**으로 렌더한다. `surface` 배경 + `1px solid border`, `rounded.md`, 넉넉한 패딩. 구성: 헤더(`headline-sm` 제목 · `label-mono` 메타[기간·인원·역할] · 라벨 링크[예: 서비스·GitHub]) → 한 줄 요약(`body-lg`) → **기술 스택**(그룹 라벨 + 버전 포함 칩) → **구현**(불릿 목록) → **이슈 & 해결**(문제/해결 쌍, 좌측 `border`, '해결' 라벨에 `tertiary` 강조). 정적 블록이므로 호버 상승·그림자는 쓰지 않는다.
-- **Career 상세:** 항목이 하나뿐이라 타임라인 대신 전체 폭 상세 블록을 쓴다. Career 섹션이 `surface` 배경이므로 카드는 `neutral` + `1px solid border`로 반전한다(Project 상세의 반대). 구성: 헤더(회사 · 기간·기간길이 · 역할) → 기술 스택 → 담당 업무(대분류 + 불릿) → 이슈 & 해결. 하단에 구분선과 학력 2행.
+- **Career 상세:** 항목이 하나뿐이라 타임라인 대신 전체 폭 상세 블록을 쓴다. Career 섹션이 `surface` 배경이므로 카드는 `neutral` + `1px solid border`로 반전한다(Project 상세의 반대). 구성: 헤더(회사 · 기간·기간길이 · 역할) → 기술 스택 → 담당 업무(대분류 + 불릿) → 이슈 & 해결.
 
 모션: 섹션은 뷰포트 진입 시 `opacity 0→1` + `translateY(16px→0)`을 IntersectionObserver로 1회만 재생. 호버 트랜지션은 0.18s. `prefers-reduced-motion: reduce`에서는 모든 모션을 제거한다.
 

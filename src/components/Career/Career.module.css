@@ -3,15 +3,3 @@
   flex-direction: column;
   gap: var(--space-lg);
 }
-
-.education {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  padding-top: var(--space-lg);
-  border-top: 1px solid var(--color-border);
-}
-
-.educationTitle {
-  color: var(--color-text-muted);
-}

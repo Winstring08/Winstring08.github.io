@@ -4,7 +4,7 @@ import { About } from './About.jsx';
 import { getContent } from '../../content.js';
 import i18n from '../../i18n.js';
 
-const profile = getContent('ko').profile;
+const { profile, education } = getContent('ko');
 
 describe('About', () => {
   beforeEach(async () => {
@@ -42,6 +42,16 @@ describe('About', () => {
   it('관심 분야 칩을 렌더한다', () => {
     render(<About />);
     expect(screen.getByText(profile.interests[0])).toBeInTheDocument();
+  });
+
+  // Career가 아니라 About이 학력을 렌더한다.
+  it('학력을 렌더한다', () => {
+    render(<About />);
+    expect(screen.getByText('학력')).toBeInTheDocument();
+    education.forEach((e) => {
+      expect(screen.getByRole('heading', { name: e.name })).toBeInTheDocument();
+      expect(screen.getByText(e.period)).toBeInTheDocument();
+    });
   });
 
   it('resumePdf가 있으면 이력서 PDF 링크를 렌더한다', () => {
