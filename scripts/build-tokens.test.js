@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { tokensToCss } from './build-tokens.mjs';
+import { tokensToCss, parseDesignTokens } from './build-tokens.mjs';
 
 describe('tokensToCss', () => {
   it('colors를 --color-* 변수로 변환한다', () => {
@@ -79,5 +79,19 @@ describe('다크 테마 토큰', () => {
   it('colorsDark가 없으면 다크 블록을 만들지 않는다', () => {
     const css = tokensToCss({ colors: { surface: '#FFFFFF' } });
     expect(css).not.toContain('[data-theme="dark"]');
+  });
+});
+
+describe('parseDesignTokens', () => {
+  const body = ['---', 'colors:', '  primary: "#111827"', '---', '', '# 문서'].join('\n');
+
+  it('LF 개행의 frontmatter를 파싱한다', () => {
+    expect(parseDesignTokens(body).colors.primary).toBe('#111827');
+  });
+
+  it('CRLF 개행의 frontmatter도 파싱한다', () => {
+    // git이 Windows에서 체크아웃하며 CRLF로 바꿔 쓴다. 이걸 못 읽으면
+    // 새로 clone한 Windows 환경에서 npm run build가 바로 깨진다.
+    expect(parseDesignTokens(body.replace(/\n/g, '\r\n')).colors.primary).toBe('#111827');
   });
 });

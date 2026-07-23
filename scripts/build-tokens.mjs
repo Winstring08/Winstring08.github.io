@@ -66,7 +66,9 @@ export function tokensToCss(tokens) {
 }
 
 export function parseDesignTokens(md) {
-  const m = md.match(/^---\n([\s\S]*?)\n---/);
+  // Windows에서 git이 체크아웃하며 CRLF로 바꿔 쓰므로 \r을 허용해야 한다.
+  // LF만 받으면 새로 clone한 Windows 환경에서 빌드가 즉시 깨진다.
+  const m = md.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!m) throw new Error('DESIGN.md: YAML frontmatter를 찾을 수 없습니다.');
   return yaml.load(m[1]);
 }
