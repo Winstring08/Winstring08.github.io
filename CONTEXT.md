@@ -18,6 +18,20 @@
 
 Hero(`#top`)와 Footer는 앵커 섹션이 아니므로 레지스트리 밖, `App`에서 직접 렌더한다.
 
+## lang policy (`src/lang.js`)
+
+이 사이트의 **언어 정책 단일 출처**: `SUPPORTED_LANGS` · `DEFAULT_LANG` · `LANG_STORAGE_KEY` ·
+`normalizeLang()` · `detectLang()`. 의존성이 없다 — i18next도 React도 모른다.
+
+`i18n.js`가 이 정책을 소유하지 않는 이유: `i18n.js`는 import만으로 i18next를 초기화하는 무거운
+부수효과를 갖는다. `content.js`가 그걸 끌어오지 않으려다 정규화 규칙을 재구현했고, 두 곳이
+우연히 일치할 뿐 서로를 모르는 상태가 됐다. 정책을 의존성 없는 모듈로 내리면 `i18n.js` ·
+`content.js` · `documentMeta.js` · `useLanguage` · `LanguageToggle`이 모두 같은 출처를 본다.
+
+**언어 추가는 `SUPPORTED_LANGS`에 한 줄이고, 나머지가 빠진 곳에서 fail-fast한다** —
+`content.js`가 이 목록을 순회하며 검증하므로 `src/data/<lang>/`을 빠뜨리면 모듈 로드 시점에
+`ContentError`로 즉시 실패한다. `i18n.js`는 목적이 하나로 좁혀졌다: i18next 초기화.
+
 ## content seam (`src/content.js`)
 
 콘텐츠의 **단일 검증 interface**. `src/data/*.js`의 원본 리터럴을 import해 shape를
@@ -29,7 +43,10 @@ raw data가 아니라 **이 검증된 모델만 소비**한다 → shape 지식�
 - 선택 필드(`phone` · `location` · `resumeUrl` · 프로젝트 `thumbnail`)는 비어 있으면 `null`로
   정규화되어, 컴포넌트가 shape 전체를 신뢰할 수 있다. 프로젝트 링크는 `{ label, url }` 배열이라
   프로젝트마다 라벨(예: '서비스' · 'GitHub')을 직접 지정한다.
-- 검증 로직의 test surface는 `src/content.test.js` 하나다.
+- 검증 대상 언어는 `src/lang.js`의 `SUPPORTED_LANGS`에서 온다. 언어별 원본은 파일 상단의
+  `raw` 맵에 정적 import로 연결하며, 목록에 있는 언어가 맵에 없으면 즉시 실패한다.
+- 검증 로직의 test surface는 `src/content.test.js` 하나다. `locales/*.json`의 키 대칭성도
+  같은 파일이 검증한다(UI 문자열은 content seam을 거치지 않으므로 이 테스트가 유일한 가드다).
 
 원본 콘텐츠는 여전히 `src/data/*.js`에서 손으로 편집한다. `src/content.js`는 그 위의 검증 계층.
 

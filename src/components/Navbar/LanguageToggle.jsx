@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../hooks/useLanguage.js';
-import { SUPPORTED_LANGS } from '../../i18n.js';
+import { SUPPORTED_LANGS } from '../../lang.js';
 import styles from './LanguageToggle.module.css';
 
 export function LanguageToggle() {

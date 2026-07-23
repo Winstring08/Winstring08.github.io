@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { normalizeLang } from '../i18n.js';
+import { normalizeLang } from '../lang.js';
 
 // 언어 상태의 소유자는 i18next다. 이 훅은 현재 언어와 전환 함수만 노출하는 순수 제어다.
 // 전환에 딸려오는 문서 수준 부수효과는 src/documentMeta.js가 React 밖에서 담당한다 —

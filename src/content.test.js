@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { getContent, validateProfile, validateProjects, ContentError } from './content.js';
+import { SUPPORTED_LANGS } from './lang.js';
 
 const { profile, skills, career, projects, education } = getContent('ko');
 
@@ -74,6 +75,12 @@ describe('ko/en 콘텐츠 대칭성', () => {
   it('getContent는 모르는 언어에서 한국어로 폴백한다', () => {
     expect(getContent('fr')).toBe(content.ko);
     expect(getContent(undefined)).toBe(content.ko);
+  });
+
+  // 언어 목록의 단일 출처는 src/lang.js다. 언어를 추가하고 데이터를 빠뜨리면
+  // content.js가 모듈 로드 시점에 던지므로 이 테스트는 그때 수집 단계에서 깨진다.
+  it('지원 언어 전부에 검증된 콘텐츠가 존재한다', () => {
+    expect(Object.keys(content).sort()).toEqual([...SUPPORTED_LANGS].sort());
   });
 });
 

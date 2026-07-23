@@ -8,6 +8,7 @@ import { skills as enSkills } from './data/en/skills.js';
 import { career as enCareer } from './data/en/career.js';
 import { projects as enProjects } from './data/en/projects.js';
 import { education as enEducation } from './data/en/education.js';
+import { SUPPORTED_LANGS, normalizeLang } from './lang.js';
 
 // 콘텐츠 seam(single interface): src/data/{ko,en}/*.js 원본을 검증·정규화한 뒤 re-export한다.
 // 손편집으로 shape가 깨지면 이 파일을 import하는 순간(dev/build/test) 명확한 메시지로 즉시 실패한다(fail-fast).
@@ -171,20 +172,26 @@ function validateAll(raw, lang) {
   }
 }
 
-// ko/en 두 벌을 모듈 로드 시점에 모두 검증한다.
-// 한국어만 고치고 영어를 빠뜨리면 dev/build/test가 즉시 실패한다.
-export const content = {
-  ko: validateAll(
-    { profile: koProfile, skills: koSkills, career: koCareer, projects: koProjects, education: koEducation },
-    'ko',
-  ),
-  en: validateAll(
-    { profile: enProfile, skills: enSkills, career: enCareer, projects: enProjects, education: enEducation },
-    'en',
-  ),
+// 언어 → 원본 데이터. import가 정적이라 번들러와 에디터가 전부 추적할 수 있다.
+const raw = {
+  ko: { profile: koProfile, skills: koSkills, career: koCareer, projects: koProjects, education: koEducation },
+  en: { profile: enProfile, skills: enSkills, career: enCareer, projects: enProjects, education: enEducation },
 };
 
+// 지원 언어 전부를 모듈 로드 시점에 검증한다(src/lang.js가 목록의 단일 출처).
+// 한국어만 고치고 영어를 빠뜨리거나, 언어를 추가하고 데이터를 빠뜨리면
+// dev/build/test가 즉시 실패한다 — 조용한 한국어 폴백이 구조적으로 불가능하다.
+export const content = Object.fromEntries(
+  SUPPORTED_LANGS.map((lang) => {
+    if (!raw[lang]) {
+      throw new ContentError(
+        `content: '${lang}' 의 콘텐츠가 없습니다 — src/data/${lang}/ 를 추가하고 content.js의 raw 맵에 연결하세요`,
+      );
+    }
+    return [lang, validateAll(raw[lang], lang)];
+  }),
+);
+
 export function getContent(lang) {
-  const short = typeof lang === 'string' ? lang.slice(0, 2).toLowerCase() : '';
-  return content[short] ?? content.ko;
+  return content[normalizeLang(lang)];
 }

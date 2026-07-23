@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'lang';
+import { LANG_STORAGE_KEY as STORAGE_KEY, normalizeLang } from './lang.js';
 
 // 언어 전환에 딸린 문서 수준 부수효과(html lang · title · meta description · URL · 저장소).
 //
@@ -6,10 +6,7 @@ const STORAGE_KEY = 'lang';
 // 부수효과이고, 어떤 컴포넌트가 화면에 떠 있느냐에 따라 정확성이 달라져선 안 된다.
 // 이전에는 useLanguage()의 effect로 존재해 LanguageToggle이 마운트돼 있을 때만
 // 동작했고, 모바일 메뉴가 열리면 토글이 두 벌 마운트돼 같은 effect가 두 번 돌았다.
-//
-// normalizeLang을 import하지 않고 주입받는다 — i18n.js가 이 모듈을 설치하므로
-// 반대 방향 import는 순환이 된다.
-export function installDocumentMeta({ i18n, normalizeLang }) {
+export function installDocumentMeta(i18n) {
   const apply = () => {
     const lang = normalizeLang(i18n.language);
 
