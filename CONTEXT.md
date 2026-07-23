@@ -33,6 +33,31 @@ raw data가 아니라 **이 검증된 모델만 소비**한다 → shape 지식�
 
 원본 콘텐츠는 여전히 `src/data/*.js`에서 손으로 편집한다. `src/content.js`는 그 위의 검증 계층.
 
+## theme store (`src/theme.js`)
+
+테마 상태의 **단일 소유자**. React 밖 모듈 스코프에 상태를 한 벌 두고 구독자에게 알린다.
+`useTheme()`(`src/hooks/useTheme.js`)은 `useSyncExternalStore`로 이 store를 구독하는 **얇은
+어댑터**일 뿐, 상태를 들고 있지 않다 → 테마 토글을 화면 어디에 몇 개를 놓든 항상 한 값이다.
+
+- 정책: 저장값이 없으면 시스템 설정을 실시간으로 따르고, 한 번이라도 토글하면 고정(`pinned`).
+  `prefers-color-scheme` 리스너도 store가 소유하므로 컴포넌트 마운트/언마운트와 무관하다.
+- `index.html`의 FOUC 방지 인라인 스크립트는 번들보다 먼저 실행돼야 해서 이 모듈을 import할 수
+  없다 — 초기 판정이 두 곳에 복제될 수밖에 없다. **중복은 남기되 "두 판정이 같다"는 계약을
+  `src/theme.test.js`가 검증**한다(과거 두 번 어긋난 이력이 있다).
+
+## document meta (`src/documentMeta.js`)
+
+언어 전환에 딸린 **문서 수준 부수효과**(`html lang` · `title` · `meta description` · URL `?lang=` ·
+저장소). React 트리 밖에 살며 `i18n.js`가 `installDocumentMeta({ i18n, normalizeLang })`으로 한 번
+설치한다. 문서 메타데이터는 렌더 결과가 아니라 "현재 언어"의 부수효과이므로, **어떤 컴포넌트가
+화면에 떠 있느냐에 따라 정확성이 달라져선 안 된다.**
+
+- `normalizeLang`은 import가 아니라 **주입**받는다. `i18n.js`가 이 모듈을 설치하므로 반대 방향
+  import는 순환이 된다.
+- `useLanguage()`는 `{ lang, setLang }`만 노출하는 **순수 제어**다. 부수효과가 없으므로
+  `LanguageToggle`이 데스크톱·모바일 메뉴에 두 벌 마운트돼도 무해하다.
+- test surface는 `src/documentMeta.test.js` 하나이고, **컴포넌트를 하나도 렌더하지 않는다.**
+
 ## Section (`src/components/ui/Section.jsx`)
 
 제네릭 섹션 래퍼(deep module): `id` · `title`(h2) · `alt` 배경 · 스크롤 등장(`useReveal`)을
